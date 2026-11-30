@@ -100,7 +100,6 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .help small{display:block;color:var(--soft);font-size:.78rem}
 .help b{color:var(--teal-d);white-space:nowrap}
 
-
 a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .benefit-now{background:var(--mist);border-radius:14px;padding:13px 14px;margin-top:10px}
 .benefit-now small{display:block;color:var(--teal-d);font-weight:600;font-size:.78rem;margin-bottom:3px}
@@ -536,7 +535,7 @@ function reply(msg){
   if(/(pote|ami|soirée|propose|bière|apéro|bar|invit|dire non|gens)/.test(m))
     return `Tu as eu le bon réflexe d'anticiper. Trois pistes : demande un grand verre d'eau pétillante citron pour avoir quelque chose en main. Dis simplement : pas ce soir, je lève le pied. Ou sors prendre l'air deux minutes si la pression monte. Laquelle tu tentes ?`;
   if(/(craqué|écart|j'ai bu|fumé|honte|nul|raté|faible|m'en veux)/.test(m)){
-    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].text}.`:'';
+    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].t}.`:'';
     return `C'est humain, et ça ne gomme rien de ce que tu as construit.${p} Bois un verre d'eau, respire, et demain on repart ensemble.`}
   if(/(envie|manque|craving|fringale|tiens plus)/.test(m))
     return `Ok, cinq secondes pour couper le pilote automatique : ${a.t.toLowerCase()}. La vague redescend en quelques minutes. Appuie sur le bouton rouge en haut si tu veux que je te guide, ou ouvre l'onglet Idées pour une vidéo.`;
@@ -554,23 +553,61 @@ function send(t){
 $('send').onclick=()=>send($('inp').value);
 $('inp').onkeydown=e=>{if(e.key==='Enter')send($('inp').value)};
 document.querySelector('.quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)tab(b.dataset.go);else if(b.dataset.m)send(b.dataset.m)};
+
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,listening=false;
+let rec=null,listening=false,finalTxt='';
 $('mic').onclick=()=>{
-  if(listening&&rec){rec.stop();return}
+  if(listening&&rec){try{rec.stop()}catch(e){}return}
   if(window.speechSynthesis)speechSynthesis.cancel();
   if(!SR||!window.isSecureContext){
-    toast(!SR?'Ce navigateur ne gère pas la dictée. Utilise le micro du clavier.':'La dictée ne marche que sur une page en https, pas sur un fichier local. Utilise le micro du clavier en attendant.');
-    $('inp').focus();return}
-  let txt='';
-  rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=false;
-  rec.onstart=()=>{listening=true;$('mic').classList.add('rec');$('inp').placeholder='Je t\'écoute…'};
-  rec.onresult=e=>{txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;$('inp').value=txt};
+    toast(!SR?'Utilise la touche micro de ton clavier pour parler.':'Ouvre le site en https (GitHub Pages) ou utilise le micro de ton clavier.');
+    $('inp').focus();return;
+  }
+  finalTxt='';
+  rec=new SR();
+  rec.lang='fr-FR';
+  rec.interimResults=true;
+  rec.continuous=false;
+  rec.maxAlternatives=1;
+
+  rec.onstart=()=>{
+    listening=true;
+    $('mic').classList.add('rec');
+    $('inp').value='';
+    $('inp').placeholder='Je t\'écoute… parle maintenant';
+  };
+  rec.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const piece=e.results[i][0].transcript;
+      if(e.results[i].isFinal)finalTxt+=piece+' ';
+      else interim+=piece;
+    }
+    $('inp').value=(finalTxt+interim).trim();
+  };
   rec.onerror=e=>{
-    const m={'not-allowed':'Micro bloqué. Autorise-le pour ce site dans les réglages du navigateur.','service-not-allowed':'La dictée est désactivée sur cet appareil (réglages Siri et dictée).','no-speech':'Je n\'ai rien entendu, réessaie.','audio-capture':'Aucun micro détecté.','network':'La dictée a besoin d\'internet.'};
-    toast(m[e.error]||'La dictée a échoué ('+e.error+').');txt=''};
-  rec.onend=()=>{listening=false;$('mic').classList.remove('rec');$('inp').placeholder='Écris à ton double…';const t=txt.trim();if(t)send(t);else $('inp').value=''};
-  try{rec.start()}catch(err){toast('Impossible de lancer le micro.')}
+    const m={
+      'not-allowed':'Micro bloqué : autorise-le dans le navigateur ou utilise le micro du clavier.',
+      'service-not-allowed':'Active "Dictée" dans les réglages de ton téléphone, ou utilise le micro du clavier.',
+      'no-speech':'Je n\'ai rien entendu, réessaie ou écris directement.',
+      'audio-capture':'Aucun micro détecté sur cet appareil.',
+      'network':'La dictée vocale demande une connexion internet.'
+    };
+    if(e.error!=='aborted')toast(m[e.error]||'Utilise le micro de ton clavier pour dicter.');
+    $('inp').focus();
+  };
+  rec.onend=()=>{
+    listening=false;
+    $('mic').classList.remove('rec');
+    $('inp').placeholder='Écris à ton double…';
+    const t=$('inp').value.trim();
+    if(t)send(t);
+  };
+  try{rec.start()}catch(err){
+    listening=false;
+    toast('Micro occupé, réessaie ou utilise le micro du clavier.');
+    $('inp').focus();
+  }
 };
 
 /* ---------- Suivi ---------- */
