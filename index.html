@@ -82,7 +82,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .ib.go{background:var(--teal);color:#fff}
 .ib.rec{background:var(--rose);color:#fff}
 
-/* Calendar & Bienfaits */
+/* Calendar */
 .big{font:600 2.2rem/1 Georgia,serif;color:var(--teal-d)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:10px}
 .dw{font-size:.72rem;color:var(--soft)}
@@ -92,6 +92,16 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .dy.slip{background:var(--rose-l);color:var(--rose);border:1px dashed var(--rose)}
 .dy.today{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink);font-weight:700}
 .dy.win.today{color:#fff}
+.proof{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:8px;font-size:.9rem}
+.proof small{display:block;color:var(--soft);font-size:.74rem}
+.row{display:flex;gap:8px}
+.help{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.help:last-child{border:0}
+.help small{display:block;color:var(--soft);font-size:.78rem}
+.help b{color:var(--teal-d);white-space:nowrap}
+
+
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 .benefit-now{background:var(--mist);border-radius:14px;padding:13px 14px;margin-top:10px}
 .benefit-now small{display:block;color:var(--teal-d);font-weight:600;font-size:.78rem;margin-bottom:3px}
 .benefit-now p{color:var(--ink);font-size:.92rem}
@@ -101,13 +111,8 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .step-badge{background:var(--bg);color:var(--soft);padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
 .step-row.done .step-badge{background:var(--teal);color:#fff}
 .step-row.done .step-txt{color:var(--ink)}
-.proof{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:8px;font-size:.9rem}
-.proof small{display:block;color:var(--soft);font-size:.74rem}
-.row{display:flex;gap:8px}
-.help{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
-.help:last-child{border:0}
-.help small{display:block;color:var(--soft);font-size:.78rem}
-.help b{color:var(--teal-d);white-space:nowrap}
+.help .play{width:34px;height:34px;border-radius:50%;background:var(--mist);color:var(--teal-d);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
+.tip{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:10px;font-size:.88rem;color:var(--ink)}
 
 /* Sheet */
 .back{position:fixed;inset:0;background:rgba(20,35,43,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
@@ -151,6 +156,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
         <button data-m="Je sens une envie qui monte là tout de suite">Envie qui monte</button>
         <button data-m="J'ai fait un écart et je m'en veux">J'ai fait un écart</button>
         <button data-m="Aujourd'hui je tiens bon et ça fait du bien">Ça va bien</button>
+        <button data-go="play">Me changer les idées</button>
       </div>
       <div class="bar">
         <button class="ib" id="mic" aria-label="Parler">🎙️</button>
@@ -158,6 +164,8 @@ nav button.on{color:var(--teal-d);font-weight:600}
         <button class="ib go" id="send" aria-label="Envoyer">➤</button>
       </div>
     </section>
+
+    <section id="t-play" class="hidden"></section>
 
     <section id="t-track" class="hidden">
       <div class="card">
@@ -169,16 +177,12 @@ nav button.on{color:var(--teal-d);font-weight:600}
           <button class="btn sm line full" id="slip">J'ai fait un écart</button>
         </div>
       </div>
-
       <div class="card">
         <div class="row" style="justify-content:space-between;align-items:center">
           <h2>Ce qui se répare en toi</h2>
           <span id="ben-tag" style="font-size:.78rem;color:var(--teal-d);font-weight:600"></span>
         </div>
-        <div class="benefit-now">
-          <small id="ben-now-lbl">Aujourd'hui</small>
-          <p id="ben-now-txt"></p>
-        </div>
+        <div class="benefit-now"><small id="ben-now-lbl">Aujourd'hui</small><p id="ben-now-txt"></p></div>
         <div class="benefit-next" id="ben-next-txt"></div>
         <button class="btn sm alt full" id="ben-toggle" style="margin-top:10px">Voir toutes les étapes jour après jour</button>
         <div id="ben-all" class="hidden" style="margin-top:10px"></div>
@@ -192,7 +196,6 @@ nav button.on{color:var(--teal-d);font-weight:600}
         </div>
         <div class="grid" id="grid"></div>
       </div>
-
       <div class="card">
         <h2>Boîte à preuves</h2>
         <p style="margin:4px 0 12px;font-size:.88rem">Note une petite victoire. Ton double te la rappellera quand tu doutes.</p>
@@ -238,6 +241,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
   </main>
   <nav>
     <button class="on" data-t="chat"><span>💬</span>Toi &amp; moi</button>
+    <button data-t="play"><span>🌿</span>Idées</button>
     <button data-t="track"><span>📅</span>Suivi</button>
     <button data-t="help"><span>🤝</span>Aide</button>
   </nav>
@@ -265,6 +269,10 @@ nav button.on{color:var(--teal-d);font-weight:600}
     <div class="warn hidden" id="s-warn">Ne reste pas seul face au manque physique. Drogues info service : 0 800 23 13 13. Urgence : 15 ou 112.</div>
     <div class="breath" id="breath">Prêt ?</div>
     <button class="btn full" id="b-go">Respirer 1 minute</button>
+    <div class="row" style="margin-top:8px">
+      <a class="btn sm alt full" id="s-vid" href="#" target="_blank" rel="noopener">▶ Vidéo pour t'aider</a>
+      <button class="btn sm alt full" id="s-play">Mes idées</button>
+    </div>
     <p style="text-align:center;margin:14px 0 8px;font-size:.88rem">Une envie dure quelques minutes. Après le geste, comment ça va ?</p>
     <div class="row">
       <button class="btn alt full" id="s-ok">C'est redescendu</button>
@@ -277,7 +285,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
 <script>
 const KEY='toi_et_toi_v2';
 const ADD=[
- {id:'alcool',l:'Alcool',t:'Bois un grand verre d\'eau très fraîche',d:'Le froid dans la gorge casse le réflexe et change le goût en bouche.',
+ {id:'alcool',l:'Alcool',vq:'gérer une envie d\'alcool astuces',t:'Bois un grand verre d\'eau très fraîche',d:'Le froid dans la gorge casse le réflexe et change le goût en bouche.',
   b:[
     [0,'Dès les premières heures, ton corps commence à éliminer l\'alcool et à se réhydrater.'],
     [1,'Jour 1 : ton foie se met enfin au repos et ta glycémie commence à se stabiliser.'],
@@ -288,7 +296,7 @@ const ADD=[
     [14,'Jour 14 : ton foie dégonfle et évacue les graisses accumulées, ta tension baisse.'],
     [30,'Jour 30 : ton foie s\'est largement régénéré, ton sommeil et ton moral sont plus stables.']
   ]},
- {id:'tabac',l:'Cigarette',t:'Inspire 4 secondes, expire 6 secondes',d:'Trois fois de suite, avec une gorgée d\'eau pour occuper la main.',
+ {id:'tabac',l:'Cigarette',vq:'gérer une envie de fumer astuces',t:'Inspire 4 secondes, expire 6 secondes',d:'Trois fois de suite, avec une gorgée d\'eau pour occuper la main.',
   b:[
     [0,'Dès 20 minutes, ton pouls et ta pression artérielle redescendent vers la normale.'],
     [1,'Jour 1 : le monoxyde de carbone quitte ton sang, tes muscles et ton cerveau respirent mieux.'],
@@ -299,7 +307,7 @@ const ADD=[
     [14,'Jour 14 : ta circulation sanguine s\'améliore, marcher ou monter les escaliers fatigue moins.'],
     [30,'Jour 30 : la toux et l\'essoufflement diminuent nettement, ton souffle s\'ouvre.']
   ]},
- {id:'sucre',l:'Sucre',t:'Brosse-toi les dents ou prends une menthe forte',d:'La menthe envoie au cerveau le signal de fin de repas.',
+ {id:'sucre',l:'Sucre',vq:'gérer les envies de sucre astuces',t:'Brosse-toi les dents ou prends une menthe forte',d:'La menthe envoie au cerveau le signal de fin de repas.',
   b:[
     [0,'Dès les premières heures, tu évites le yo-yo brutal de glycémie après un pic sucré.'],
     [1,'Jour 1 : ton pancréas souffle un peu, moins de coups de barre soudains dans la journée.'],
@@ -310,7 +318,7 @@ const ADD=[
     [14,'Jour 14 : ton sommeil s\'apaise, ta peau et ton humeur gagnent en stabilité.'],
     [30,'Jour 30 : l\'automatisme du sucre a nettement reculé, tu reprends la main sur ta faim.']
   ]},
- {id:'ecrans',l:'Écrans, jeux, achats',t:'Pose ton téléphone face contre table',d:'Passe de l\'eau froide sur tes poignets et regarde autour de toi.',
+ {id:'ecrans',l:'Écrans, jeux, achats',vq:'réduire le temps d\'écran astuces',t:'Pose ton téléphone face contre table',d:'Passe de l\'eau froide sur tes poignets et regarde autour de toi.',
   b:[
     [0,'Dès la première pause, tes yeux et ton attention sortent de l\'alerte permanente.'],
     [1,'Jour 1 : ton cerveau reçoit moins de micro-décharges de dopamine, le calme revient.'],
@@ -321,7 +329,7 @@ const ADD=[
     [14,'Jour 14 : le réflexe de vérifier ou d\'acheter par automatisme perd beaucoup de force.'],
     [30,'Jour 30 : tu es redevenu maître de ton temps, de ton attention et de ton budget.']
   ]},
- {id:'drogues',l:'Drogues',t:'Passe de l\'eau glacée sur ton visage',d:'Ça ralentit le cœur en quelques secondes. Appelle ensuite un proche.',med:1,
+ {id:'drogues',l:'Drogues',vq:'addiction aide et soutien témoignage rétablissement',t:'Passe de l\'eau glacée sur ton visage',d:'Ça ralentit le cœur en quelques secondes. Appelle ensuite un proche.',med:1,
   b:[
     [0,'Chaque heure sans produit laisse ton cœur, ta respiration et ton système nerveux souffler.'],
     [1,'Jour 1 : ton corps commence à éliminer les toxines, ton foie et tes reins travaillent pour toi.'],
@@ -332,7 +340,7 @@ const ADD=[
     [14,'Jour 14 : ta mémoire immédiate et ta clarté d\'esprit remontent petit à petit.'],
     [30,'Jour 30 : ton sommeil, ton énergie et ta stabilité émotionnelle se reconstruisent solide.']
   ]},
- {id:'autre',l:'Autre habitude',t:'Change de pièce pendant une minute',d:'Étire tes épaules et respire trois fois profondément.',
+ {id:'autre',l:'Autre habitude',vq:'gérer une habitude compulsive astuces',t:'Change de pièce pendant une minute',d:'Étire tes épaules et respire trois fois profondément.',
   b:[
     [0,'Dès que tu casses le réflexe une première fois, tu prouves que l\'automatisme n\'est pas plus fort que toi.'],
     [1,'Jour 1 : tu viens de créer une première brèche dans une vieille habitude.'],
@@ -356,29 +364,53 @@ const cur=()=>ADD.find(a=>a.id===S.add)||ADD[0];
 
 /* ---------- Bienfaits jour après jour ---------- */
 function getBenefitInfo(n){
-  const list=cur().b;
-  let current=list[0],next=null;
-  for(let i=0;i<list.length;i++){
-    if(n>=list[i][0]){current=list[i];next=list[i+1]||null}
-  }
+  const list=cur().b;let current=list[0],next=null;
+  for(let i=0;i<list.length;i++){if(n>=list[i][0]){current=list[i];next=list[i+1]||null}}
   return{current,next,list};
 }
+const noDay=t=>t.replace(/^Jour \d+ :\s*/i,'');
 function drawBenefits(n){
   const a=cur(),{current,next,list}=getBenefitInfo(n);
   $('ben-tag').textContent=a.l;
   $('ben-now-lbl').textContent=n===0?'Dès aujourd\'hui':`À ${n} jour${n>1?'s':''}`;
   $('ben-now-txt').textContent=current[1];
-  $('ben-next-txt').textContent=next?`Prochain cap (${next[0]} j) : ${next[1].replace(/^Jour \d+ :\s*/i,'')}`:'Tu as franchi tous les caps du premier mois. Ton corps et ta tête continuent de se renforcer.';
+  $('ben-next-txt').textContent=next?`Prochain cap (${next[0]} j) : ${noDay(next[1])}`:'Tu as franchi tous les caps du premier mois. Ton corps et ta tête continuent de se renforcer.';
   $('ben-toggle').textContent=showAllBen?'Masquer les étapes':'Voir toutes les étapes jour après jour';
   $('ben-all').classList.toggle('hidden',!showAllBen);
-  if(showAllBen){
-    $('ben-all').innerHTML=list.map(([d,txt])=>`<div class="step-row ${n>=d?'done':''}">
-      <span class="step-badge">${d===0?'Départ':'J'+d}</span>
-      <span class="step-txt">${esc(txt.replace(/^Jour \d+ :\s*/i,''))}</span>
-    </div>`).join('');
-  }
+  if(showAllBen)$('ben-all').innerHTML=list.map(([d,t])=>`<div class="step-row ${n>=d?'done':''}"><span class="step-badge">${d===0?'Départ':'J'+d}</span><span class="step-txt">${esc(noDay(t))}</span></div>`).join('');
 }
 $('ben-toggle').onclick=()=>{showAllBen=!showAllBen;drawBenefits(stats().n)};
+
+/* ---------- Idées & vidéos (liens de recherche YouTube : ne cassent jamais) ---------- */
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const PLAY=[
+ {h:'🏃 Bouger',p:'Pour évacuer la tension, même sans matériel.',v:[
+   ['Séance express 5 minutes','Débutant, sans matériel','5 minutes sport débutant sans matériel'],
+   ['Cardio doux 20 minutes','À la maison','20 minutes cardio débutant sans matériel'],
+   ['Étirements du soir','Pour relâcher le corps','étirements relaxants 10 minutes']]},
+ {h:'🍳 Cuisiner et boire autrement',p:'Occuper les mains et se faire plaisir tout de suite.',v:[
+   ['Recettes en moins de 20 minutes','Simples et rapides','recette rapide 15 minutes facile'],
+   ['Boissons sans alcool','Mocktails faciles','mocktail sans alcool facile'],
+   ['Infusions et boissons chaudes','Pour les soirées calmes','recette infusion maison détente']],
+  tip:'Idée express : eau pétillante, citron pressé, menthe et gingembre. Frais, piquant, et ça casse le réflexe de l\'apéro.'},
+ {h:'🌿 Souffler',p:'Quand tu as juste besoin de redescendre.',v:[
+   ['Cohérence cardiaque 5 minutes','Respiration guidée','cohérence cardiaque 5 minutes'],
+   ['Méditation guidée 10 minutes','Laisser passer la vague','méditation guidée 10 minutes détente'],
+   ['Sons de pluie','Changer l\'ambiance de la pièce','sons de pluie relaxant']],
+  tip:'Balade sensorielle de 10 minutes : repère 3 choses que tu vois, 2 sons que tu entends, 1 sensation sur ta peau.'},
+ {h:'🎨 Créer',p:'Occuper ta tête et tes mains.',v:[
+   ['Dessin pour débutants','Un crayon suffit','dessin facile débutant tutoriel'],
+   ['Origami simple','Du papier, 10 minutes','origami facile tutoriel'],
+   ['Petits bricolages maison','Avec ce que tu as chez toi','DIY facile bricolage maison']]}
+];
+const vlink=(t,sub,q)=>`<a class="help" href="${yt(q)}" target="_blank" rel="noopener"><div>${esc(t)}<small>${esc(sub)}</small></div><span class="play">▶</span></a>`;
+function drawPlay(){
+  const a=cur();
+  $('t-play').innerHTML=`<div class="card"><h2>Pour changer d'air</h2><p style="margin-top:4px;font-size:.88rem">Quand l'envie arrive, on bascule vers ce qui fait du bien. Gratuit, sans pression.</p>
+   ${vlink('Pour toi : '+a.l,'Astuces et conseils en vidéo',a.vq)}</div>`
+  +PLAY.map(c=>`<div class="card"><h2>${c.h}</h2><p style="margin:4px 0 4px;font-size:.86rem">${c.p}</p>${c.v.map(x=>vlink(...x)).join('')}${c.tip?`<div class="tip">${esc(c.tip)}</div>`:''}</div>`).join('')
+  +`<p style="font-size:.76rem;text-align:center;padding:0 10px 10px">Chaque lien ouvre une recherche YouTube : les résultats sont toujours à jour, jamais de vidéo supprimée.</p>`;
+}
 
 /* ---------- Voix ---------- */
 let voices=[];
@@ -504,10 +536,10 @@ function reply(msg){
   if(/(pote|ami|soirée|propose|bière|apéro|bar|invit|dire non|gens)/.test(m))
     return `Tu as eu le bon réflexe d'anticiper. Trois pistes : demande un grand verre d'eau pétillante citron pour avoir quelque chose en main. Dis simplement : pas ce soir, je lève le pied. Ou sors prendre l'air deux minutes si la pression monte. Laquelle tu tentes ?`;
   if(/(craqué|écart|j'ai bu|fumé|honte|nul|raté|faible|m'en veux)/.test(m)){
-    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].t}.`:'';
+    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].text}.`:'';
     return `C'est humain, et ça ne gomme rien de ce que tu as construit.${p} Bois un verre d'eau, respire, et demain on repart ensemble.`}
   if(/(envie|manque|craving|fringale|tiens plus)/.test(m))
-    return `Ok, cinq secondes pour couper le pilote automatique : ${a.t.toLowerCase()}. La vague redescend en quelques minutes. Appuie sur le bouton rouge en haut si tu veux que je te guide.`;
+    return `Ok, cinq secondes pour couper le pilote automatique : ${a.t.toLowerCase()}. La vague redescend en quelques minutes. Appuie sur le bouton rouge en haut si tu veux que je te guide, ou ouvre l'onglet Idées pour une vidéo.`;
   if(/(bien|content|fier|réussi|calme|super|tiens bon|génial)/.test(m))
     return `Ça fait plaisir à entendre. Valide ta journée dans l'onglet Suivi et garde cette phrase dans ta boîte à preuves pour les jours plus gris.`;
   if(/(stress|fatigu|seul|ennui|triste|angoiss|nerveu|énerv)/.test(m))
@@ -521,7 +553,7 @@ function send(t){
 }
 $('send').onclick=()=>send($('inp').value);
 $('inp').onkeydown=e=>{if(e.key==='Enter')send($('inp').value)};
-document.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-m]');if(b)send(b.dataset.m)};
+document.querySelector('.quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)tab(b.dataset.go);else if(b.dataset.m)send(b.dataset.m)};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,listening=false;
 $('mic').onclick=()=>{
@@ -578,10 +610,7 @@ function drawCal(){
 }
 function mark(type){
   S.days[today()]=type;save();drawCal();
-  if(type==='win'){
-    const{n}=stats(),ben=getBenefitInfo(n).current[1];
-    say(n>1?`${n} jours de suite. ${ben}`:`Journée validée. ${ben}`);
-  }
+  if(type==='win'){const{n}=stats(),ben=getBenefitInfo(n).current[1];say(n>1?`${n} jours de suite. ${ben}`:`Journée validée. ${ben}`)}
   else{const p=S.proofs[0]?` Rappelle-toi : ${S.proofs[0].t}.`:'';say(`Ce n'est pas grave, ça fait partie du chemin. Rien de ce que tu as réussi n'est effacé.${p} Repose-toi, on repart demain.`)}
   tab('chat');
 }
@@ -603,6 +632,7 @@ function openSos(){
   const a=cur();
   $('s-title').textContent=a.t;$('s-desc').textContent=a.d;
   $('s-warn').classList.toggle('hidden',!a.med);
+  $('s-vid').href=yt(a.vq);
   stopBreath();$('sheet').classList.remove('hidden');
 }
 function closeSos(){stopBreath();$('sheet').classList.add('hidden')}
@@ -617,19 +647,21 @@ $('b-go').onclick=()=>{
   };
   step();bt=setInterval(step,5000);
 };
+$('s-play').onclick=()=>{closeSos();tab('play')};
 $('s-ok').onclick=()=>{closeSos();tab('chat');say('Bien joué. Tu as laissé passer la vague sans céder. Tu peux être fier de ce réflexe.')};
 $('s-no').onclick=()=>{closeSos();tab('chat');say('Elle s\'accroche un peu, c\'est normal. Dis-moi ce qui te traverse, ou recommence une minute de respiration.')};
 
 /* ---------- Navigation & réglages ---------- */
 function tab(t){
-  ['chat','track','help'].forEach(x=>$('t-'+x).classList.toggle('hidden',x!==t));
+  ['chat','play','track','help'].forEach(x=>$('t-'+x).classList.toggle('hidden',x!==t));
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(t==='track')drawCal();
+  if(t==='play')drawPlay();
   if(t==='chat')drawChat();
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)};
 $('add-sel').innerHTML=ADD.map(a=>`<option value="${a.id}">${a.l}</option>`).join('');
-$('add-sel').onchange=e=>{S.add=e.target.value;save();drawCal()};
+$('add-sel').onchange=e=>{S.add=e.target.value;save();drawCal();drawPlay()};
 $('ics').onclick=()=>{
   const[h,m]=($('rtime').value||'18:30').split(':'),n=new Date();
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ToiEtToi//FR','BEGIN:VEVENT',
@@ -644,7 +676,7 @@ function start(){
   $('onb').classList.add('hidden');$('main').classList.remove('hidden');
   $('who-txt').textContent=S.name?`${S.name}, parle sans filtre.`:'Parle sans filtre, je t\'écoute.';
   $('add-sel').value=S.add;
-  voiceLabel();renderAv();drawChat();drawCal();loadVoices();
+  voiceLabel();renderAv();drawChat();drawCal();drawPlay();loadVoices();
   const y=new Date();y.setDate(y.getDate()-1);
   if(S.days[iso(y)]==='slip'&&!S.days[today()]&&!S._seen){
     S._seen=today();save();
