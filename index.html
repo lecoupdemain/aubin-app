@@ -28,23 +28,29 @@ input[type=text],input[type=time],select{width:100%;padding:13px 15px;border-rad
 input[type=text]:focus,select:focus{border-color:var(--teal)}
 .card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
 
-/* Orbe */
-.orb{--s:96px;width:var(--s);height:var(--s);border-radius:50%;position:relative;flex-shrink:0;
- background:radial-gradient(circle at 32% 28%,#fff 0,#BFE6DC 22%,#4FA394 58%,#1F5F63 100%);
- box-shadow:0 10px 30px rgba(31,122,109,.28),inset 0 -8px 18px rgba(10,50,55,.25);animation:breathe 5s ease-in-out infinite;overflow:hidden}
-.orb::after{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent,rgba(255,255,255,.28),transparent 40%);animation:spin 9s linear infinite}
-.orb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;border-radius:50%}
-.orb.photo::after{display:none}
-.halo{padding:8px;border-radius:50%;transition:box-shadow .3s}
+/* Avatar */
+.av{width:96px;height:96px;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px rgba(20,35,43,.16);flex-shrink:0}
+.av svg{width:100%;height:100%;display:block}
+.halo{padding:8px;border-radius:50%}
 .halo.speaking{animation:talk 1s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.04)}}
-@keyframes spin{to{transform:rotate(360deg)}}
+.eyes{transform-origin:100px 100px;animation:blink 5s infinite}
+.op{opacity:0;transform-box:fill-box;transform-origin:center}
+.halo.speaking .sm{opacity:0}
+.halo.speaking .op{opacity:1;animation:mth .3s ease-in-out infinite alternate}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes mth{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 @keyframes talk{0%,100%{box-shadow:0 0 0 0 rgba(31,122,109,.32)}50%{box-shadow:0 0 0 14px rgba(31,122,109,0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.sw.on{box-shadow:0 0 0 2.5px var(--teal)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.tx{padding:7px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:.85rem}
+.tx.on{border-color:var(--teal);background:var(--mist);color:var(--teal-d);font-weight:600}
+#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:60;max-width:90%;text-align:center}
 
 /* Onboarding */
 #onb{padding:max(36px,env(safe-area-inset-top)) 22px 28px;display:flex;flex-direction:column;height:100%;overflow-y:auto}
-#onb .orb{--s:84px;margin:0 0 22px}
+#onb .av{margin:0 0 18px}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 22px}
 .chip{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px;text-align:left;font-size:.93rem}
 .chip.on{border-color:var(--teal);background:var(--mist);color:var(--teal-d);font-weight:600}
@@ -76,7 +82,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .ib.go{background:var(--teal);color:#fff}
 .ib.rec{background:var(--rose);color:#fff}
 
-/* Calendar */
+/* Calendar & Bienfaits */
 .big{font:600 2.2rem/1 Georgia,serif;color:var(--teal-d)}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:10px}
 .dw{font-size:.72rem;color:var(--soft)}
@@ -86,6 +92,15 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .dy.slip{background:var(--rose-l);color:var(--rose);border:1px dashed var(--rose)}
 .dy.today{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink);font-weight:700}
 .dy.win.today{color:#fff}
+.benefit-now{background:var(--mist);border-radius:14px;padding:13px 14px;margin-top:10px}
+.benefit-now small{display:block;color:var(--teal-d);font-weight:600;font-size:.78rem;margin-bottom:3px}
+.benefit-now p{color:var(--ink);font-size:.92rem}
+.benefit-next{background:var(--bg);border-radius:12px;padding:10px 13px;margin-top:8px;font-size:.85rem;color:var(--soft)}
+.step-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.step-row:last-child{border:0}
+.step-badge{background:var(--bg);color:var(--soft);padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.step-row.done .step-badge{background:var(--teal);color:#fff}
+.step-row.done .step-txt{color:var(--ink)}
 .proof{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:8px;font-size:.9rem}
 .proof small{display:block;color:var(--soft);font-size:.74rem}
 .row{display:flex;gap:8px}
@@ -108,10 +123,11 @@ nav button.on{color:var(--teal-d);font-weight:600}
 
 <!-- Onboarding : un seul écran -->
 <section id="onb" class="hidden">
-  <div class="orb"></div>
+  <div class="av"></div>
   <h1>Ici, c'est toi<br>qui te parles.</h1>
   <p style="margin-top:12px">Gratuit, sans compte, sans jugement. Tout reste sur ton téléphone.</p>
   <input type="text" id="o-name" placeholder="Ton prénom (facultatif)" style="margin-top:22px" autocomplete="off">
+  <button class="btn alt sm" id="o-av-edit" style="margin-top:10px;align-self:flex-start">Créer mon avatar</button>
   <p style="margin-top:22px;color:var(--ink);font-weight:600">Qu'est-ce qui pèse en ce moment ?</p>
   <div class="chips" id="o-chips"></div>
   <button class="btn full" id="o-go" style="margin-top:auto">Commencer</button>
@@ -126,7 +142,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
   <main>
     <section id="t-chat">
       <div class="who">
-        <div class="halo" id="halo"><div class="orb" id="orb"></div></div>
+        <div class="halo" id="halo"><div class="av" id="orb"></div></div>
         <p id="who-txt">Parle sans filtre, je t'écoute.</p>
       </div>
       <div id="msgs"></div>
@@ -153,6 +169,21 @@ nav button.on{color:var(--teal-d);font-weight:600}
           <button class="btn sm line full" id="slip">J'ai fait un écart</button>
         </div>
       </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;align-items:center">
+          <h2>Ce qui se répare en toi</h2>
+          <span id="ben-tag" style="font-size:.78rem;color:var(--teal-d);font-weight:600"></span>
+        </div>
+        <div class="benefit-now">
+          <small id="ben-now-lbl">Aujourd'hui</small>
+          <p id="ben-now-txt"></p>
+        </div>
+        <div class="benefit-next" id="ben-next-txt"></div>
+        <button class="btn sm alt full" id="ben-toggle" style="margin-top:10px">Voir toutes les étapes jour après jour</button>
+        <div id="ben-all" class="hidden" style="margin-top:10px"></div>
+      </div>
+
       <div class="card">
         <div class="row" style="justify-content:space-between;align-items:center">
           <button class="btn sm alt" id="pm" aria-label="Mois précédent">‹</button>
@@ -161,6 +192,7 @@ nav button.on{color:var(--teal-d);font-weight:600}
         </div>
         <div class="grid" id="grid"></div>
       </div>
+
       <div class="card">
         <h2>Boîte à preuves</h2>
         <p style="margin:4px 0 12px;font-size:.88rem">Note une petite victoire. Ton double te la rappellera quand tu doutes.</p>
@@ -180,6 +212,10 @@ nav button.on{color:var(--teal-d);font-weight:600}
         <a class="help" href="tel:112"><div>Urgence vitale<small>Malaise, sevrage sévère</small></div><b>15 / 112</b></a>
       </div>
       <div class="card">
+        <h2>Ce que je travaille</h2>
+        <select id="add-sel" style="margin-top:10px"></select>
+      </div>
+      <div class="card">
         <h2>Voix de ton double</h2>
         <select id="voice-sel" style="margin:10px 0"></select>
         <div class="row">
@@ -189,12 +225,9 @@ nav button.on{color:var(--teal-d);font-weight:600}
         <p id="voice-tip" style="font-size:.8rem;margin-top:8px"></p>
       </div>
       <div class="card">
-        <h2>Ma photo</h2>
-        <p style="font-size:.86rem;margin:4px 0 10px">Facultatif. Sans photo, ton double reste une bulle apaisante.</p>
-        <div class="row">
-          <label class="btn sm alt full" style="text-align:center">Choisir<input type="file" id="photo" accept="image/*" class="hidden"></label>
-          <button class="btn sm line full" id="photo-del">Retirer</button>
-        </div>
+        <h2>Mon avatar</h2>
+        <p style="font-size:.86rem;margin:4px 0 10px">Ton double te ressemble : coiffure, teint, lunettes.</p>
+        <button class="btn sm alt full" id="av-edit">Personnaliser</button>
       </div>
       <div class="card">
         <h2>Rappel quotidien</h2>
@@ -209,6 +242,15 @@ nav button.on{color:var(--teal-d);font-weight:600}
     <button data-t="help"><span>🤝</span>Aide</button>
   </nav>
 </div>
+
+<div class="back hidden" id="av-sheet"><div class="sheet">
+  <div class="row" style="justify-content:space-between;align-items:center"><h2>Mon avatar</h2><button class="btn sm" id="av-done">Terminé</button></div>
+  <div style="display:flex;justify-content:center;margin:14px 0"><div class="av" style="width:140px;height:140px"></div></div>
+  <div id="av-opts"></div>
+  <label class="btn sm alt full" style="text-align:center;display:block">Deviner depuis une photo<input type="file" id="photo" accept="image/*" class="hidden"></label>
+  <p style="font-size:.78rem;margin-top:8px">Ta photo n'est ni enregistrée ni envoyée : elle sert juste à deviner teint et cheveux.</p>
+</div></div>
+<div id="toast" class="hidden"></div>
 
 <!-- Envie -->
 <div class="back hidden" id="sheet">
@@ -235,15 +277,75 @@ nav button.on{color:var(--teal-d);font-weight:600}
 <script>
 const KEY='toi_et_toi_v2';
 const ADD=[
- {id:'alcool',l:'Alcool',t:'Bois un grand verre d\'eau très fraîche',d:'Le froid dans la gorge casse le réflexe et change le goût en bouche.'},
- {id:'tabac',l:'Cigarette',t:'Inspire 4 secondes, expire 6 secondes',d:'Trois fois de suite, avec une gorgée d\'eau pour occuper la main.'},
- {id:'sucre',l:'Sucre',t:'Brosse-toi les dents ou prends une menthe forte',d:'La menthe envoie au cerveau le signal de fin de repas.'},
- {id:'ecrans',l:'Écrans, jeux, achats',t:'Pose ton téléphone face contre table',d:'Passe de l\'eau froide sur tes poignets et regarde autour de toi.'},
- {id:'drogues',l:'Drogues',t:'Passe de l\'eau glacée sur ton visage',d:'Ça ralentit le cœur en quelques secondes. Appelle ensuite un proche.',med:1},
- {id:'autre',l:'Autre habitude',t:'Change de pièce pendant une minute',d:'Étire tes épaules et respire trois fois profondément.'}
+ {id:'alcool',l:'Alcool',t:'Bois un grand verre d\'eau très fraîche',d:'Le froid dans la gorge casse le réflexe et change le goût en bouche.',
+  b:[
+    [0,'Dès les premières heures, ton corps commence à éliminer l\'alcool et à se réhydrater.'],
+    [1,'Jour 1 : ton foie se met enfin au repos et ta glycémie commence à se stabiliser.'],
+    [2,'Jour 2 : ton estomac se calme et la déshydratation recule nettement.'],
+    [3,'Jour 3 : l\'alcool a quitté ton sang, ton énergie naturelle commence à revenir.'],
+    [5,'Jour 5 : ton sommeil devient plus profond et récupérateur, même si tu rêves beaucoup.'],
+    [7,'Jour 7 : ta peau est mieux hydratée, ton teint s\'éclaircit et ton esprit est plus vif.'],
+    [14,'Jour 14 : ton foie dégonfle et évacue les graisses accumulées, ta tension baisse.'],
+    [30,'Jour 30 : ton foie s\'est largement régénéré, ton sommeil et ton moral sont plus stables.']
+  ]},
+ {id:'tabac',l:'Cigarette',t:'Inspire 4 secondes, expire 6 secondes',d:'Trois fois de suite, avec une gorgée d\'eau pour occuper la main.',
+  b:[
+    [0,'Dès 20 minutes, ton pouls et ta pression artérielle redescendent vers la normale.'],
+    [1,'Jour 1 : le monoxyde de carbone quitte ton sang, tes muscles et ton cerveau respirent mieux.'],
+    [2,'Jour 2 : la nicotine est éliminée, tes nerfs du goût et de l\'odorat se réveillent.'],
+    [3,'Jour 3 : tes bronches se relâchent, respirer devient plus ample et moins lourd.'],
+    [5,'Jour 5 : les pics de manque s\'espacent déjà et durent moins longtemps.'],
+    [7,'Jour 7 : les cils de tes bronches recommencent à nettoyer tes poumons.'],
+    [14,'Jour 14 : ta circulation sanguine s\'améliore, marcher ou monter les escaliers fatigue moins.'],
+    [30,'Jour 30 : la toux et l\'essoufflement diminuent nettement, ton souffle s\'ouvre.']
+  ]},
+ {id:'sucre',l:'Sucre',t:'Brosse-toi les dents ou prends une menthe forte',d:'La menthe envoie au cerveau le signal de fin de repas.',
+  b:[
+    [0,'Dès les premières heures, tu évites le yo-yo brutal de glycémie après un pic sucré.'],
+    [1,'Jour 1 : ton pancréas souffle un peu, moins de coups de barre soudains dans la journée.'],
+    [2,'Jour 2 : ton ventre dégonfle et la digestion devient plus légère.'],
+    [3,'Jour 3 : le pic d\'envie de sucre passe son cap le plus fort, ton cerveau s\'adapte.'],
+    [5,'Jour 5 : ton énergie devient plus régulière du matin au soir sans fringale brutale.'],
+    [7,'Jour 7 : tes papilles se rééduquent, tu redécouvres le vrai goût naturel des aliments.'],
+    [14,'Jour 14 : ton sommeil s\'apaise, ta peau et ton humeur gagnent en stabilité.'],
+    [30,'Jour 30 : l\'automatisme du sucre a nettement reculé, tu reprends la main sur ta faim.']
+  ]},
+ {id:'ecrans',l:'Écrans, jeux, achats',t:'Pose ton téléphone face contre table',d:'Passe de l\'eau froide sur tes poignets et regarde autour de toi.',
+  b:[
+    [0,'Dès la première pause, tes yeux et ton attention sortent de l\'alerte permanente.'],
+    [1,'Jour 1 : ton cerveau reçoit moins de micro-décharges de dopamine, le calme revient.'],
+    [2,'Jour 2 : tu t\'endors plus facilement sans la lumière bleue ni la stimulation tardive.'],
+    [3,'Jour 3 : ton attention redevient capable de tenir plus longtemps sur une seule chose.'],
+    [5,'Jour 5 : l\'ennui redevient supportable et laisse place à de vraies envies concrètes.'],
+    [7,'Jour 7 : tu récupères des heures entières de temps libre et une tête plus légère.'],
+    [14,'Jour 14 : le réflexe de vérifier ou d\'acheter par automatisme perd beaucoup de force.'],
+    [30,'Jour 30 : tu es redevenu maître de ton temps, de ton attention et de ton budget.']
+  ]},
+ {id:'drogues',l:'Drogues',t:'Passe de l\'eau glacée sur ton visage',d:'Ça ralentit le cœur en quelques secondes. Appelle ensuite un proche.',med:1,
+  b:[
+    [0,'Chaque heure sans produit laisse ton cœur, ta respiration et ton système nerveux souffler.'],
+    [1,'Jour 1 : ton corps commence à éliminer les toxines, ton foie et tes reins travaillent pour toi.'],
+    [2,'Jour 2 : ton rythme cardiaque et ta tension cherchent leur équilibre naturel.'],
+    [3,'Jour 3 : tu traverses le cap physique le plus intense, chaque heure passée te renforce.'],
+    [5,'Jour 5 : ton corps réapprend à réguler sa température, ton appétit revient doucement.'],
+    [7,'Jour 7 : ton cerveau recommence à produire ses propres molécules de calme et de plaisir.'],
+    [14,'Jour 14 : ta mémoire immédiate et ta clarté d\'esprit remontent petit à petit.'],
+    [30,'Jour 30 : ton sommeil, ton énergie et ta stabilité émotionnelle se reconstruisent solide.']
+  ]},
+ {id:'autre',l:'Autre habitude',t:'Change de pièce pendant une minute',d:'Étire tes épaules et respire trois fois profondément.',
+  b:[
+    [0,'Dès que tu casses le réflexe une première fois, tu prouves que l\'automatisme n\'est pas plus fort que toi.'],
+    [1,'Jour 1 : tu viens de créer une première brèche dans une vieille habitude.'],
+    [2,'Jour 2 : ton cerveau enregistre qu\'une autre réaction est possible face au stress.'],
+    [3,'Jour 3 : le réflexe automatique perd déjà de sa vitesse.'],
+    [5,'Jour 5 : tu repères beaucoup plus vite les moments sensibles avant même de craquer.'],
+    [7,'Jour 7 : une semaine complète que tu tiens le cap, ton sentiment de contrôle remonte.'],
+    [14,'Jour 14 : de nouveaux réflexes plus sains prennent naturellement la place.'],
+    [30,'Jour 30 : l\'ancienne habitude n\'a plus le dernier mot dans ton quotidien.']
+  ]}
 ];
 let S={on:0,name:'',add:'alcool',days:{},proofs:[],chat:[],voice:1,vname:'',photo:''};
-let cal=new Date(),speaking=false;
+let cal=new Date(),showAllBen=false;
 const $=i=>document.getElementById(i);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){}
@@ -251,6 +353,32 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>iso(new Date());
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cur=()=>ADD.find(a=>a.id===S.add)||ADD[0];
+
+/* ---------- Bienfaits jour après jour ---------- */
+function getBenefitInfo(n){
+  const list=cur().b;
+  let current=list[0],next=null;
+  for(let i=0;i<list.length;i++){
+    if(n>=list[i][0]){current=list[i];next=list[i+1]||null}
+  }
+  return{current,next,list};
+}
+function drawBenefits(n){
+  const a=cur(),{current,next,list}=getBenefitInfo(n);
+  $('ben-tag').textContent=a.l;
+  $('ben-now-lbl').textContent=n===0?'Dès aujourd\'hui':`À ${n} jour${n>1?'s':''}`;
+  $('ben-now-txt').textContent=current[1];
+  $('ben-next-txt').textContent=next?`Prochain cap (${next[0]} j) : ${next[1].replace(/^Jour \d+ :\s*/i,'')}`:'Tu as franchi tous les caps du premier mois. Ton corps et ta tête continuent de se renforcer.';
+  $('ben-toggle').textContent=showAllBen?'Masquer les étapes':'Voir toutes les étapes jour après jour';
+  $('ben-all').classList.toggle('hidden',!showAllBen);
+  if(showAllBen){
+    $('ben-all').innerHTML=list.map(([d,txt])=>`<div class="step-row ${n>=d?'done':''}">
+      <span class="step-badge">${d===0?'Départ':'J'+d}</span>
+      <span class="step-txt">${esc(txt.replace(/^Jour \d+ :\s*/i,''))}</span>
+    </div>`).join('');
+  }
+}
+$('ben-toggle').onclick=()=>{showAllBen=!showAllBen;drawBenefits(stats().n)};
 
 /* ---------- Voix ---------- */
 let voices=[];
@@ -292,22 +420,64 @@ function voiceLabel(){$('voice-toggle').textContent=S.voice?'Voix activée':'Voi
 $('voice-toggle').onclick=()=>{S.voice=S.voice?0:1;if(!S.voice&&window.speechSynthesis)speechSynthesis.cancel();voiceLabel();save()};
 
 /* ---------- Avatar ---------- */
-function renderOrb(){
-  const o=$('orb');
-  if(S.photo){o.classList.add('photo');o.innerHTML=`<img src="${S.photo}" alt="">`}
-  else{o.classList.remove('photo');o.innerHTML=''}
+const SKINS=['#F8DCC6','#F0C29B','#D99A6C','#B8744B','#8A5232','#5E3724'];
+const HAIRC=['#2B1B12','#5A3A22','#A8683A','#D9B26A','#C94F3A','#9AA3AB','#2F5D8A'];
+const BGS=['#CFE8E2','#FBE3C8','#DCD6F2','#F8D5D8','#D6E6F5'];
+const HAIRS=['court','mi-long','long','boucles','chignon','chauve'];
+const ACCS=['aucun','lunettes','rondes'];
+if(!S.av)S.av={skin:SKINS[1],hair:'court',hc:HAIRC[0],acc:'aucun',bg:BGS[0]};
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const shade=(h,k)=>'#'+rgb(h).map(v=>Math.round(v*k).toString(16).padStart(2,'0')).join('');
+function avatarSVG(a){
+  const sk=a.skin,ds=shade(sk,.82),h=a.hc,hb=a.hair==='chauve'?'#4A3328':h;
+  let back='',front=`<path d="M52 98 C48 42 152 42 148 98 C138 74 118 62 100 62 C82 62 62 74 52 98Z" fill="${h}"/>`;
+  if(a.hair==='mi-long')back=`<path d="M46 104 C40 40 160 40 154 104 L158 146 Q100 160 42 146Z" fill="${h}"/>`;
+  else if(a.hair==='long')back=`<path d="M46 104 C40 40 160 40 154 104 L162 190 L38 190Z" fill="${h}"/>`;
+  else if(a.hair==='boucles'){back=[[58,70],[78,52],[100,46],[122,52],[142,70],[50,96],[150,96]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${h}"/>`).join('');front=`<path d="M56 90 C56 66 144 66 144 90 C132 78 68 78 56 90Z" fill="${h}"/>`}
+  else if(a.hair==='chignon')back=`<circle cx="100" cy="34" r="19" fill="${h}"/>`;
+  else if(a.hair==='chauve')front='';
+  let acc='';
+  if(a.acc==='lunettes')acc='<g fill="none" stroke="#1D2A30" stroke-width="3"><rect x="62" y="88" width="34" height="24" rx="9"/><rect x="104" y="88" width="34" height="24" rx="9"/><path d="M96 98H104"/></g>';
+  if(a.acc==='rondes')acc='<g fill="none" stroke="#1D2A30" stroke-width="3"><circle cx="79" cy="100" r="14"/><circle cx="121" cy="100" r="14"/><path d="M93 98H107"/></g>';
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="200" fill="${a.bg}"/>${back}
+<rect x="86" y="138" width="28" height="30" rx="8" fill="${ds}"/>
+<path d="M26 200C26 168 62 158 100 158C138 158 174 168 174 200Z" fill="#1F7A6D"/>
+<circle cx="52" cy="102" r="9" fill="${sk}"/><circle cx="148" cy="102" r="9" fill="${sk}"/>
+<ellipse cx="100" cy="98" rx="48" ry="54" fill="${sk}"/>${front}
+<circle cx="66" cy="118" r="8" fill="#F08A8A" opacity=".28"/><circle cx="134" cy="118" r="8" fill="#F08A8A" opacity=".28"/>
+<path d="M68 86Q79 80 90 86M110 86Q121 80 132 86" stroke="${hb}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<g class="eyes"><circle cx="79" cy="100" r="5.5" fill="#2A1E1A"/><circle cx="121" cy="100" r="5.5" fill="#2A1E1A"/><circle cx="81" cy="98" r="1.8" fill="#fff"/><circle cx="123" cy="98" r="1.8" fill="#fff"/></g>
+<path d="M97 112Q100 118 103 112" stroke="${ds}" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="sm" d="M84 128Q100 144 116 128" stroke="#7A3B33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse class="op" cx="100" cy="133" rx="11" ry="8" fill="#7A2E2E"/>${acc}</svg>`;
 }
+function renderAv(){document.querySelectorAll('.av').forEach(e=>e.innerHTML=avatarSVG(S.av))}
+const OPT=[['skin','Teint','sw',SKINS],['hair','Coiffure','tx',HAIRS],['hc','Cheveux','sw',HAIRC],['acc','Accessoire','tx',ACCS],['bg','Fond','sw',BGS]];
+function drawEditor(){
+  $('av-opts').innerHTML=OPT.map(([k,l,t,vals])=>`<p style="font-size:.82rem">${l}</p><div class="opts">${vals.map(v=>t==='sw'
+    ?`<button class="sw ${S.av[k]===v?'on':''}" data-k="${k}" data-v="${v}" style="background:${v}" aria-label="${l}"></button>`
+    :`<button class="tx ${S.av[k]===v?'on':''}" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</div>`).join('');
+  renderAv();
+}
+function openAv(){drawEditor();$('av-sheet').classList.remove('hidden')}
+$('av-opts').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.av[b.dataset.k]=b.dataset.v;save();drawEditor()}};
+['orb','o-av-edit','av-edit'].forEach(i=>$(i).onclick=openAv);
+document.querySelector('#onb .av').onclick=openAv;
+$('av-done').onclick=()=>{$('av-sheet').classList.add('hidden');save()};
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),5500)}
+function nearest(c,list){let b=list[0],d=1e9;list.forEach(x=>{const r=rgb(x),k=(r[0]-c[0])**2+(r[1]-c[1])**2+(r[2]-c[2])**2;if(k<d){d=k;b=x}});return b}
 $('photo').onchange=e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=ev=>{const im=new Image();im.onload=()=>{
-    const c=document.createElement('canvas');c.width=c.height=240;
-    const m=Math.min(im.width,im.height),x=(im.width-m)/2,y=(im.height-m)/2,g=c.getContext('2d');
-    g.filter='saturate(.9) brightness(1.04)';g.drawImage(im,x,y,m,m,0,0,240,240);
-    S.photo=c.toDataURL('image/jpeg',.85);save();renderOrb()};im.src=ev.target.result};
+    const c=document.createElement('canvas');c.width=c.height=100;const g=c.getContext('2d');
+    const m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,100,100);
+    const px=(x,y,w,hh)=>{const d=g.getImageData(x,y,w,hh).data,n=d.length/4;let a=0,b=0,k=0;for(let i=0;i<d.length;i+=4){a+=d[i];b+=d[i+1];k+=d[i+2]}return[a/n,b/n,k/n]};
+    S.av.skin=nearest(px(38,48,24,16),SKINS);
+    S.av.hc=nearest(px(30,3,40,9),HAIRC);
+    save();drawEditor();toast('Teint et cheveux devinés. Tu peux tout ajuster.')};im.src=ev.target.result};
   r.readAsDataURL(f);
 };
-$('photo-del').onclick=()=>{S.photo='';save();renderOrb()};
 
 /* ---------- Onboarding ---------- */
 function drawChips(){
@@ -334,7 +504,7 @@ function reply(msg){
   if(/(pote|ami|soirée|propose|bière|apéro|bar|invit|dire non|gens)/.test(m))
     return `Tu as eu le bon réflexe d'anticiper. Trois pistes : demande un grand verre d'eau pétillante citron pour avoir quelque chose en main. Dis simplement : pas ce soir, je lève le pied. Ou sors prendre l'air deux minutes si la pression monte. Laquelle tu tentes ?`;
   if(/(craqué|écart|j'ai bu|fumé|honte|nul|raté|faible|m'en veux)/.test(m)){
-    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].text}.`:'';
+    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].t}.`:'';
     return `C'est humain, et ça ne gomme rien de ce que tu as construit.${p} Bois un verre d'eau, respire, et demain on repart ensemble.`}
   if(/(envie|manque|craving|fringale|tiens plus)/.test(m))
     return `Ok, cinq secondes pour couper le pilote automatique : ${a.t.toLowerCase()}. La vague redescend en quelques minutes. Appuie sur le bouton rouge en haut si tu veux que je te guide.`;
@@ -353,15 +523,22 @@ $('send').onclick=()=>send($('inp').value);
 $('inp').onkeydown=e=>{if(e.key==='Enter')send($('inp').value)};
 document.querySelector('.quick').onclick=e=>{const b=e.target.closest('[data-m]');if(b)send(b.dataset.m)};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null;
-if(SR){rec=new SR();rec.lang='fr-FR';
- rec.onstart=()=>$('mic').classList.add('rec');
- rec.onend=()=>$('mic').classList.remove('rec');
- rec.onresult=e=>send(e.results[0][0].transcript)}
+let rec=null,listening=false;
 $('mic').onclick=()=>{
-  if(!rec){alert('Dictée non disponible ici. Utilise le micro du clavier de ton téléphone.');return}
+  if(listening&&rec){rec.stop();return}
   if(window.speechSynthesis)speechSynthesis.cancel();
-  try{rec.start()}catch(e){}
+  if(!SR||!window.isSecureContext){
+    toast(!SR?'Ce navigateur ne gère pas la dictée. Utilise le micro du clavier.':'La dictée ne marche que sur une page en https, pas sur un fichier local. Utilise le micro du clavier en attendant.');
+    $('inp').focus();return}
+  let txt='';
+  rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=false;
+  rec.onstart=()=>{listening=true;$('mic').classList.add('rec');$('inp').placeholder='Je t\'écoute…'};
+  rec.onresult=e=>{txt='';for(let i=0;i<e.results.length;i++)txt+=e.results[i][0].transcript;$('inp').value=txt};
+  rec.onerror=e=>{
+    const m={'not-allowed':'Micro bloqué. Autorise-le pour ce site dans les réglages du navigateur.','service-not-allowed':'La dictée est désactivée sur cet appareil (réglages Siri et dictée).','no-speech':'Je n\'ai rien entendu, réessaie.','audio-capture':'Aucun micro détecté.','network':'La dictée a besoin d\'internet.'};
+    toast(m[e.error]||'La dictée a échoué ('+e.error+').');txt=''};
+  rec.onend=()=>{listening=false;$('mic').classList.remove('rec');$('inp').placeholder='Écris à ton double…';const t=txt.trim();if(t)send(t);else $('inp').value=''};
+  try{rec.start()}catch(err){toast('Impossible de lancer le micro.')}
 };
 
 /* ---------- Suivi ---------- */
@@ -387,6 +564,7 @@ function drawCal(){
   $('t-big').textContent=n>0?`${n} jour${n>1?'s':''} de suite`:`${wins} journée${wins>1?'s':''} gagnée${wins>1?'s':''}`;
   $('t-date').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   $('t-cheer').textContent=cheer(n,wins);
+  drawBenefits(n);
   const y=cal.getFullYear(),mo=cal.getMonth();
   const t=cal.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
   $('mt').textContent=t[0].toUpperCase()+t.slice(1);
@@ -400,7 +578,10 @@ function drawCal(){
 }
 function mark(type){
   S.days[today()]=type;save();drawCal();
-  if(type==='win'){const{n}=stats();say(n>1?`${n} jours de suite. Garde bien cette sensation en tête.`:`Journée validée. Tu viens de poser une première brique solide.`)}
+  if(type==='win'){
+    const{n}=stats(),ben=getBenefitInfo(n).current[1];
+    say(n>1?`${n} jours de suite. ${ben}`:`Journée validée. ${ben}`);
+  }
   else{const p=S.proofs[0]?` Rappelle-toi : ${S.proofs[0].t}.`:'';say(`Ce n'est pas grave, ça fait partie du chemin. Rien de ce que tu as réussi n'est effacé.${p} Repose-toi, on repart demain.`)}
   tab('chat');
 }
@@ -447,6 +628,8 @@ function tab(t){
   if(t==='chat')drawChat();
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)tab(b.dataset.t)};
+$('add-sel').innerHTML=ADD.map(a=>`<option value="${a.id}">${a.l}</option>`).join('');
+$('add-sel').onchange=e=>{S.add=e.target.value;save();drawCal()};
 $('ics').onclick=()=>{
   const[h,m]=($('rtime').value||'18:30').split(':'),n=new Date();
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ToiEtToi//FR','BEGIN:VEVENT',
@@ -460,14 +643,15 @@ $('reset').onclick=()=>{if(confirm('Tout effacer sur cet appareil ?')){localStor
 function start(){
   $('onb').classList.add('hidden');$('main').classList.remove('hidden');
   $('who-txt').textContent=S.name?`${S.name}, parle sans filtre.`:'Parle sans filtre, je t\'écoute.';
-  voiceLabel();renderOrb();drawChat();drawCal();loadVoices();
+  $('add-sel').value=S.add;
+  voiceLabel();renderAv();drawChat();drawCal();loadVoices();
   const y=new Date();y.setDate(y.getDate()-1);
   if(S.days[iso(y)]==='slip'&&!S.days[today()]&&!S._seen){
     S._seen=today();save();
     S.chat.push({s:'d',t:'Nouveau jour, nouvelle page. L\'écart d\'hier appartient à hier. On avance tranquillement.'});drawChat();
   }
 }
-drawChips();
+drawChips();renderAv();
 if(S.on)start();else $('onb').classList.remove('hidden');
 </script>
 </body>
