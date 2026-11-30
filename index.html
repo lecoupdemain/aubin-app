@@ -1,248 +1,1680 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aubin – le jeu qui t'aide à tenir</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#ffe9b8;--cd:#fffaf0;--tx:#1d2340;--mu:#5d6585;--ac:#ff6b6b;--gr:#2ec4a6;--gd:#ffc93c;--sk:#bfe6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1f45;--cd:#262d63;--tx:#fff6dd;--mu:#b5bce6;--sk:#33408a}}
-:root[data-theme="dark"]{--bg:#1a1f45;--cd:#262d63;--tx:#fff6dd;--mu:#b5bce6;--sk:#33408a}
-*{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:500 16px/1.45 Fredoka,system-ui,sans-serif;padding-bottom:88px}
-h1,h2,h3{margin:0 0 .3em;font-weight:700}
-main{max-width:600px;margin:0 auto;padding:14px}
-.c{background:var(--cd);border:3px solid var(--tx);border-radius:22px;padding:14px;margin-bottom:14px;box-shadow:0 5px 0 var(--tx)}
-.mu{color:var(--mu);font-size:14px}.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button,.b{font:inherit;font-weight:700;border:3px solid var(--tx);border-radius:16px;padding:11px 14px;cursor:pointer;background:var(--gr);color:var(--tx);text-decoration:none;display:inline-block;text-align:center;box-shadow:0 4px 0 var(--tx);transition:transform .08s,box-shadow .08s}
-button:active,.b:active{transform:translateY(4px);box-shadow:0 0 0 var(--tx)}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.s{background:var(--cd)}.w{background:var(--gd)}.r{background:var(--ac)}.f{width:100%}button:disabled{opacity:.45}
-input,textarea{font:inherit;width:100%;padding:10px;border-radius:12px;border:3px solid var(--tx);background:var(--cd);color:var(--tx)}
-label{display:block;font-weight:700;margin:10px 0 4px}
-.chip{padding:6px 12px;border-radius:99px;box-shadow:none;background:var(--cd)}.chip.on{background:var(--gd)}
-.bar{height:16px;background:var(--cd);border:3px solid var(--tx);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gd);transition:width .4s}.bar.hp i{background:var(--ac)}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--cd);border-top:3px solid var(--tx);display:flex;justify-content:space-around;padding:6px 2px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
-nav button{background:none;border:0;box-shadow:none;font-size:10px;padding:4px 2px;color:var(--mu)}nav button.on{color:var(--tx);background:var(--gd);border-radius:14px}nav span{display:block;font-size:20px}
-#m{position:fixed;inset:0;background:rgba(10,12,35,.8);display:none;align-items:center;justify-content:center;padding:16px;z-index:9;overflow:auto}
-#m>div{background:var(--cd);border:3px solid var(--tx);border-radius:24px;padding:18px;max-width:460px;width:100%;max-height:92vh;overflow:auto}
-#t{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:9px 16px;border-radius:14px;z-index:11;display:none;font-weight:700;max-width:92vw;text-align:center}
-.hero{background:linear-gradient(var(--sk),var(--cd));text-align:center;position:relative;overflow:hidden}
-.av{font-size:96px;line-height:1.1;display:inline-block;position:relative;cursor:pointer;animation:bn 2s infinite ease-in-out;user-select:none}
-.av .hat{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:50px}.av .fc{position:absolute;top:34%;left:50%;transform:translateX(-50%);font-size:52px}
-@keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.say{background:var(--cd);border:3px solid var(--tx);border-radius:16px;padding:8px 12px;display:inline-block;max-width:92%;margin-top:6px}
-.ritual{display:flex;gap:10px;align-items:center;padding:10px;border:3px solid var(--tx);border-radius:16px;margin-bottom:8px;cursor:pointer;background:var(--cd)}
-.ritual.d{background:var(--gr)}.ritual.d span{text-decoration:line-through}
-.warn{background:#ffd6d6;color:#1d2340;border:3px solid var(--tx);border-radius:14px;padding:10px;margin:10px 0}.warn a{color:#a10f2e}
-.map{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.cell{aspect-ratio:1;border:3px solid var(--tx);border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--cd)}.cell.ok{background:var(--gr)}.cell.cur{background:var(--gd);animation:bn 1.4s infinite}
-.mon{font-size:90px;text-align:center;animation:sh .6s infinite}@keyframes sh{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-.cf{position:fixed;top:-30px;font-size:26px;z-index:12;pointer-events:none;animation:fl 1.8s forwards ease-in}
-@keyframes fl{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
-@media(prefers-reduced-motion:reduce){.av,.cell.cur,.mon,.cf{animation:none}}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.wgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-@media(min-width:460px){.wgrid{grid-template-columns:repeat(8,1fr)}}
-.wcup{border:3px solid var(--tx);border-radius:14px;padding:8px 4px;text-align:center;cursor:pointer;background:var(--cd);user-select:none}
-.wcup.on{background:var(--sk);color:#1d2340;box-shadow:0 3px 0 var(--tx)}
-.daytabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
-.daytab{padding:6px 2px;border-radius:12px;font-size:12px;box-shadow:0 2px 0 var(--tx);background:var(--cd)}
-.daytab.on{background:var(--gd);color:#1d2340}
-.gage-box{background:var(--gd);color:#1d2340;border:3px solid var(--tx);border-radius:18px;padding:12px;margin:10px 0;text-align:center;box-shadow:0 4px 0 var(--tx)}
-</style></head><body>
-<div id="t"></div><main id="app"></main><div id="m"></div><nav id="nav"></nav>
-<script>
-const K='aubin_v2',$=s=>document.querySelector(s);
-let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-const dk=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rnd=a=>a[Math.floor(Math.random()*a.length)];
-/* ===== CONFIGURATION (à remplir pour la mise en ligne) =====
-   AI_ENDPOINT : URL de ton proxy IA (voir proxy-ia-worker.js). Vide = Aubin répond avec son moteur d'écoute intégré.
-   LICENSE_ENDPOINT : URL du proxy + /license. STRIPE_LINK : lien de paiement Stripe. */
-const AI_ENDPOINT='',LICENSE_ENDPOINT='',STRIPE_LINK='',PRICE='4,99 €/mois',FREE_AI=3;
-const TR=['Fatigue','Stress','Ennui','Solitude','Dispute','Apéro','Habitude','Fête'];
-const STG=[[0,'🥚','Œuf'],[1,'🐣','Poussin'],[3,'🐥','Petit courageux'],[7,'🦊','Renard malin'],[14,'🦁','Lion'],[30,'🐉','Dragon'],[90,'🦄','Licorne légendaire']];
-const DEFI=['Envoie un selfie-sourire à un ami','Prépare un mocktail (menthe, citron vert, eau pétillante)','Écoute ta chanson préférée à fond','Range un tiroir : 5 minutes chrono','Dis merci à quelqu’un, en vrai','Fais 10 pompes ou 15 squats','Sors regarder le ciel 3 minutes','Cuisine un truc que tu n’as jamais fait','Écris 3 choses dont tu es fier','Fais une danse ridicule de 30 secondes'];
-const ITEMS=[['h1','🎩','Chapeau',50,'hat'],['h2','👑','Couronne',200,'hat'],['h3','🎀','Ruban',60,'hat'],['f1','🕶️','Lunettes',80,'fc'],['f2','🎧','Casque',100,'fc'],['f3','🥸','Déguisement',120,'fc'],['p1','🌈','Arc-en-ciel ⭐',0,'hat',1],['p2','🦸','Cape de héros ⭐',0,'fc',1],['p3','🔥','Flamme ⭐',0,'hat',1]];
-const MOCK=['🍹 Mojito royal : eau pétillante bien fraîche, 1/2 citron vert pressé, menthe froissée, 1 c.à.c de miel et glaçons pilés.','🔥 Ginger kick : ginger beer sans alcool (ou eau gazeuse + gingembre frais), rondelle d’orange et brin de romarin.','💎 Spritz rubis : 1/3 jus de grenade ou cranberry pur, 2/3 eau pétillante, rondelle de pamplemousse.','🍏 Pomme-basilic : jus de pomme trouble, 3 feuilles de basilic tapées dans la main, trait de citron, eau gazeuse.'];
-const ACT=[['🌬️','3 grandes respirations (inspire 4 s, expire 6 s)'],['💧','Boire un grand verre d’eau'],['👀','5-4-3-2-1 : nomme 5 choses que tu vois'],['🚶','Bouger 2 minutes'],['📱','Écrire un mot à quelqu’un'],['❤️','Relire ta raison']];
-const HEALTH=[[24,'24 h','L’alcool a quitté ton sang. Si tu bois beaucoup chaque jour, un suivi médical compte énormément à ce stade.'],[72,'3 jours','Le sevrage physique est en général à son maximum entre 24 et 72 h. Reste entouré.'],[168,'1 semaine','Beaucoup de personnes dorment mieux et se réveillent moins vaseuses.'],[336,'2 semaines','Digestion, hydratation et énergie s’améliorent souvent.'],[720,'1 mois','La graisse du foie diminue souvent nettement en quelques semaines.'],[2160,'3 mois','Humeur, tension et mémoire progressent chez beaucoup de personnes.']];
-const TROPH=[['🌅','Jour 1',s=>s.days>=1],['🛡️','3 jours',s=>s.days>=3],['🏆','7 jours',s=>s.days>=7],['🌳','14 jours',s=>s.days>=14],['🐉','30 jours',s=>s.days>=30],['⚔️','5 monstres vaincus',s=>S.cr.filter(c=>c.ok).length>=5],['🌙','7 bilans du soir',s=>Object.values(S.logs).filter(l=>l.chk).length>=7],['💙','Honnête après un écart',s=>S.slips>=1],['🎲','Gage validé',s=>(S.gagesDone||0)>=1],['💬','10 messages à Aubin',s=>S.chat.filter(m=>m.r=='user').length>=10]];
-const GAGES=[['💧','La Tornade d’Eau Fraîche','Bois 2 grands verres d’eau en faisant une grimace de pirate. Ton cerveau réclame de l’eau, pas de la culpabilité !'],['🦵','Les 15 Squats du Pardon','15 squats (ou 10 pompes contre le mur) en souriant. On transforme l’écart en cuisses d’acier !'],['🧦','Mission Tiroir Éclair','Range un tiroir, une table ou ton sac pendant 3 minutes chrono.'],['🥣','Le Cadeau au Toi de Demain','Prépare dès maintenant ta tasse, ton petit-déj ou ta bouteille d’eau pour demain matin.'],['💌','Le Message Complice','Envoie un message gentil ou un emoji rigolo à un proche. Le lien bat toujours la culpabilité !'],['🕺','Le Shake de Décompression','Secoue bras et épaules 30 secondes comme un chien qui sort de l’eau !']];
-const DETOX_MEALS=[['🌅 Matin énergie stable','Flocons d’avoine ou pain complet + œufs ou purée d’amande + grand verre d’eau citronnée, sans pic de sucre.'],['🥗 Midi super-foie','Protéine légère (poulet, poisson, lentilles) + légumes verts (brocoli, roquette, artichaut) + huile d’olive.'],['🌙 Soir anti-tentation (18h30)','Poignée d’amandes + 2 carrés de chocolat noir 70% (magnésium) + ton mocktail frais !']];
-const DAYL=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],DORD=[1,2,3,4,5,6,0];
-let tab='home',B=null,bt=null,cur={tr:null,md:3,gageIdx:0,gageDone:false};
-let occT=null,spT=null,spLeft=null,selDayIdx=new Date().getDay();
-const R=()=>[['eau','💧','Boire 8 verres d’eau ('+(T().water||0)+'/8)',30],['mov','💪','Mon sport du jour (onglet Sport)',40],['rep','🍽️','Faire un vrai repas',30],['soc','📞','Parler à quelqu’un de confiance',40],['def','🎲','Défi surprise : '+DEFI[new Date().getDate()%DEFI.length],50],['chk','🌙','Bilan du soir',50]];
-const T=()=>S.logs[dk()]||(S.logs[dk()]={d:[],water:0});
-const stat=()=>{const raw=Date.now()-S.start,ms=Math.max(0,raw),h=ms/36e5;return{pre:raw<0,left:-raw,ms,h,days:Math.floor(h/24),sober:Object.values(S.logs).filter(l=>l.drank===false).length,saved:ms/864e5*S.cost}};
-const stage=d=>[...STG].reverse().find(s=>d>=s[0]);
-function toast(m){const t=$('#t');t.textContent=m;t.style.display='block';clearTimeout(toast.i);toast.i=setTimeout(()=>t.style.display='none',3000)}
-function boom(){for(let i=0;i<26;i++){const e=document.createElement('div');e.className='cf';e.textContent=rnd(['🎉','⭐','🪙','✨','🎊']);e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2500)}}
-function xp(n,m){S.xp+=n;S.gold+=Math.round(n/4);save();toast('+'+n+' XP · +'+Math.round(n/4)+' 🪙 · '+m);render()}
-function modal(h){$('#m').innerHTML='<div role="dialog">'+h+'</div>';$('#m').style.display='flex'}
-function close(){clearInterval(occT);$('#m').style.display='none';render()}
-function avatar(){const s=stat(),st=stage(s.days),w=S.worn||{},it=id=>ITEMS.find(i=>i[0]==id)?.[1]||'';return`<div class="av" data-a="talk">${st[1]}${w.hat?`<span class="hat">${it(w.hat)}</span>`:''}${w.fc?`<span class="fc">${it(w.fc)}</span>`:''}</div>`}
-function say(){const s=stat(),t=T(),n=t.d.length,L=[];if(n==0)L.push('Salut '+(S.name||'toi')+' ! Un petit rituel pour démarrer ?');if(n>=3)L.push('Tu es en feu aujourd’hui 🔥');if(s.days>=3)L.push(s.days+' jours d’affilée… tu me rends fier !');L.push('Une envie ? Appelle-moi, on bat le monstre ensemble.','Je ne te juge jamais. Jamais.','Un jour à la fois, c’est tout ce qu’on demande.','Tape-moi, ça fait du bien 😄');return rnd(L)}
-function render(){
-if(!S){$('#nav').style.display='none';return $('#app').innerHTML=onboard()}
-$('#nav').style.display='flex';
-$('#nav').innerHTML=[['home','🏠','Aubin'],['map','🗺️','Aventure'],['sos','⚔️','Envie !'],['shop','🛍️','Boutique'],['sport','💪','Sport/Détox'],['talk','💬','Parler IA'],['me','🧭','Moi']].map(n=>`<button class="${tab==n[0]?'on':''}" data-a="tab" data-v="${n[0]}"><span>${n[1]}</span>${n[2]}</button>`).join('');
-$('#app').innerHTML={home,map,sos,shop,sport,talk,me}[tab]()}
-function onboard(){return`<div class="c hero"><div class="av" style="animation-duration:1.4s">🥚</div><h1>Aubin, le jeu qui t’aide à tenir</h1><p>Fais éclore ton compagnon, bats les monstres d’envie, ouvre des coffres. Un jour à la fois.</p></div>
-<div class="c"><label>Ton prénom</label><input id="nm">
-<p class="mu">Pas besoin de compter tes verres : ça change selon les jours (stress, réconfort, joie…) et c’est normal.</p><label>Dépense moyenne par semaine, à la louche (€, facultatif)</label><input id="co" type="number" min="0" placeholder="Laisse vide si tu ne sais pas">
-<label>Ta raison d’arrêter</label><textarea id="rs" rows="2" placeholder="Ex : être là pour mes enfants"></textarea>
-<label>💌 Message d’un proche (facultatif)</label><textarea id="ms" rows="2" placeholder="Ex : Je crois en toi. Je suis là."></textarea>
-<label>📅 Ma date d’arrêt (aujourd’hui, bientôt, ou déjà passée)</label><input id="qd" type="date" value="${dk()}"><div class="warn"><b>Sécurité d’abord.</b> Chez une personne dépendante, arrêter brutalement peut être dangereux. Coche ce qui est déjà arrivé :
-<label style="font-weight:400"><input type="checkbox" class="sx" style="width:auto"> Tremblements, sueurs ou nausées quand je n’ai pas bu</label>
-<label style="font-weight:400"><input type="checkbox" class="sx" style="width:auto"> Je bois dès le matin</label>
-<label style="font-weight:400"><input type="checkbox" class="sx" style="width:auto"> Convulsions ou hallucinations lors d’un arrêt passé</label>
-<div id="wr" style="display:none;margin-top:8px"><b>N’arrête pas d’un coup tout seul·e.</b> Parle d’abord à ton médecin ou appelle <a href="tel:0980980930">Alcool Info Service 09 80 98 09 30</a> (7j/7). Malaise : <a href="tel:15">15</a> ou <a href="tel:112">112</a>. Aubin t’accompagne en plus de ce suivi.</div></div>
-<button class="f w" data-a="start">🐣 Faire éclore mon compagnon</button>
-<p class="mu">Données stockées sur cet appareil. Ne remplace pas un suivi médical.</p></div>`}
-function home(){const s=stat(),st=stage(s.days),L=Math.floor(S.xp/200)+1,t=T(),rit=R(),dn=rit.filter(r=>t.d.includes(r[0])).length,all=dn==rit.length;
-return`${s.pre?`<div class="c" style="background:var(--gd);color:#1d2340"><h3>📅 Jour J dans ${Math.ceil(s.left/864e5)} jour${s.left>864e5*1.01?'s':''}</h3><p>Tu arrêtes le ${new Date(S.start).toLocaleDateString('fr-FR')}. D’ici là : parle à ton médecin (surtout si tu bois beaucoup), préviens un proche, prépare tes occupations et tes mocktails. Tu peux déjà jouer et écrire ici.</p></div>`:''}<div class="row" style="margin-bottom:10px"><b>Niv. ${L}</b><b>🔥 ${s.days} j</b><b>🪙 ${S.gold}</b><b>🛡️ ${S.shield}</b></div>
-<div class="c hero"><div class="mu">${st[2]}</div>${avatar()}<br><div class="say" id="say">${esc(say())}</div><div class="bar" style="margin:12px 0 4px"><i style="width:${S.xp%200/2}%"></i></div><div class="mu">${S.xp%200}/200 XP vers le niveau ${L+1}</div></div>
-${S.msg?`<div class="c" style="background:var(--gd);color:#1d2340">💌 <b>Message de ton proche</b><br>${esc(S.msg)}</div>`:''}
-<div class="g">${S.cost>0?`<div class="c"><b style="font-size:22px">${s.saved.toFixed(0)} €</b><div class="mu">économisés (estimation)</div></div>`:`<div class="c"><b style="font-size:22px">${Math.floor(s.h)} h</b><div class="mu">sans alcool</div></div>`}<div class="c"><b style="font-size:22px">${s.sober}</b><div class="mu">jours sobres au total (jamais effacés)</div></div></div>
-<div class="c"><div class="row"><h3>Mes quêtes du jour</h3><span class="mu">${dn}/${rit.length}</span></div>
-${rit.map(r=>`<div class="ritual ${t.d.includes(r[0])?'d':''}" data-a="rit" data-v="${r[0]}"><span>${r[1]} ${esc(r[2])}</span><b style="margin-left:auto">+${r[3]}</b></div>`).join('')}
-${all&&!t.chest?'<button class="f w" data-a="chest">🎁 Ouvrir mon coffre du jour !</button>':all?'<p class="mu">Coffre ouvert. À demain pour le suivant !</p>':'<p class="mu">Termine toutes les quêtes pour gagner un coffre surprise.</p>'}</div>
-${S.habits.length?`<div class="c"><h3>🔁 Mes habitudes à remplacer</h3>${S.habits.map((h,i)=>`<div class="ritual ${t.h&&t.h.includes(i)?'d':''}" data-a="hab" data-v="${i}"><span>Quand ${esc(h.w)} → <b>${esc(h.t)}</b></span><b style="margin-left:auto">+30</b></div>`).join('')}</div>`:''}
-<div class="g"><button class="r" data-a="tab" data-v="sos">⚔️ J’ai envie de boire</button><button class="s" data-a="slip">😅 J’ai bu / J’ai déconné</button></div>`}
-function map(){const s=stat(),p=Math.min(30,s.days),M={3:1,7:1,14:1,21:1,30:1};
-return`<div class="c"><h2>🗺️ Ta traversée de 30 jours</h2><p class="mu">Chaque jour sobre avance ton pion. Les 🎁 sont des étapes bonus.</p><div class="map">${[...Array(30)].map((_,i)=>{const n=i+1,ok=n<=p,cu=n==p+1;return`<div class="cell ${ok?'ok':''} ${cu?'cur':''}">${cu?stage(s.days)[1]:M[n]?'🎁':ok?'✓':n}</div>`}).join('')}</div>${s.days>=30?'<p><b>Traversée terminée !</b> Tu es une légende, continue ton aventure 🦄</p>':''}</div>
-<div class="c"><h3>🛡️ Bouclier seconde chance</h3><p class="mu">Tu en as ${S.shield}. Il sauve ta série en cas d’écart. Tu en gagnes un tous les 7 jours (2 max).</p></div>
-<div class="c"><h3>🏅 Trophées</h3><div class="g">${TROPH.map(t=>`<div style="opacity:${t[2](s)?1:.35}">${t[0]} ${t[1]}</div>`).join('')}</div></div>`}
-const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
-const SP={doux:[['☀️','Dimanche zen, zéro gueule de bois','Repos complet. Profite d’un dimanche matin lucide. Option : 10 min d’étirements doux le soir.',10],['🚶','Lundi : réveil cardio & souffle','15 min de marche dynamique à un rythme où tu peux parler, puis 5 grandes respirations ventrales.',15],['🧘','Mardi : sangle abdominale & posture','10 min : étirements nuque/dos, 2x20 s de gainage doux, 10 ponts fessiers au sol.',10],['🪑','Mercredi : renfort doux','2 séries de 8 : te lever d’une chaise, pompes contre un mur, marche sur place.',12],['🌳','Jeudi : marche détox','20 min dehors sans téléphone. Regarde au loin : ça fait baisser le stress.',20],['💃','Vendredi : bouclier anti-apéro','3 chansons que tu adores ou 12 min de marche tonique : ta dopamine naturelle avant le week-end !',12],['🧘','Samedi : repos actif','Pas de séance imposée. Balade détente ou repos : ton corps se reconstruit.',10]],actif:[['☀️','Dimanche : régénération','Repos musculaire + 10 min d’étirements profonds pour attaquer lundi.',10],['🏃','Lundi : cardio & décrassage','20 min : alterne 2 min de jogging ou marche très rapide et 1 min de récupération.',20],['🏋️','Mardi : force haut du corps & core','3 séries de 12 squats, 10 pompes (genoux si besoin), 30 s de gainage.',20],['🚶','Mercredi : endurance','30 min de marche très rapide, vélo ou footing régulier.',30],['🔁','Jeudi : circuit métabolique','3 tours : 12 squats, 10 pompes, 30 s gainage, 30 s jumping jacks (1 min de repos entre les tours).',20],['🏆','Vendredi : friday victory','25 min de cardio plaisir ou circuit, puis mocktail bien mérité !',25],['🚵','Samedi : repos actif plein air','Randonnée, vélo tranquille ou repos complet.',10]]};
-const OCC=[['🖐️ Mains','Cuisine quelque chose de simple','Range un tiroir ou une étagère','Dessine ou gribouille 5 minutes','Puzzle, Lego ou jeu sur téléphone'],['🏃 Corps','Marche 10 minutes dehors','20 squats ou 10 pompes','Prends une douche chaude','Étire ton dos et tes épaules'],['🧠 Tête','Appelle quelqu’un, même 2 minutes','Écris pourquoi tu veux tenir','Sudoku, mots croisés ou jeu de mots','Regarde une vidéo qui te fait rire'],['🥤 Bouche','Prépare un mocktail','Fais-toi une tisane ou un thé bien chaud','Eau pétillante et citron vert','Croque une pomme ou mâche un chewing-gum']];
-function occ(){return`<div class="c"><h3>🎲 Occupe-moi en attendant</h3><p class="mu">L’envie baisse toute seule quand tu fais autre chose. Choisis, ou laisse le hasard décider.</p>${S.habits.length?'<p><b>Ton plan :</b> '+S.habits.map(h=>esc(h.w)+' → '+esc(h.t)).join(' · ')+'</p>':''}<button class="f w" data-a="occ" data-v="r">🎲 Surprends-moi</button>${OCC.map((c,i)=>`<p style="margin:10px 0 4px"><b>${c[0]}</b></p><div style="display:flex;flex-wrap:wrap;gap:6px">${c.slice(1).map((o,j)=>`<button class="chip" data-a="occ" data-v="${i}-${j}">${o}</button>`).join('')}</div>`).join('')}</div>`}
-function sport(){const t=T(),s=stat(),wc=t.water||0,x=SP[S.lvl][selDayIdx],isT=selDayIdx===new Date().getDay(),tw=Object.values(S.logs).reduce((a,l)=>a+(l.water||0),0),
-wk=[...Array(7)].map((_,i)=>{const q=new Date();q.setDate(q.getDate()-6+i);return S.logs[dk(q)]?.sport?'✅':'▫️'}).join(' ');
-return`<div class="c"><h2>💪 Sport sobre & détox</h2><p class="mu">Programme du <b>lundi au vendredi</b>, week-end récupération, hydratation et carburant pour ton foie.</p><div class="g"><button class="${S.lvl=='doux'?'w':'s'}" data-a="lvl" data-v="doux">🌱 Doux</button><button class="${S.lvl=='actif'?'w':'s'}" data-a="lvl" data-v="actif">🔥 Actif</button></div><div class="daytabs">${DORD.map(i=>`<button class="daytab ${selDayIdx==i?'on':''}" data-a="selday" data-v="${i}">${DAYL[i]}${i==new Date().getDay()?'•':''}</button>`).join('')}</div></div>
-<div class="warn">Les premiers jours de sevrage, reste sur la marche et les étirements, et demande l’avis de ton médecin avant d’intensifier. Tremblements forts, palpitations, vertiges ou malaise : arrête et appelle le <a href="tel:15">15</a>.</div>
-<div class="c hero"><div class="mon" style="animation:none">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p><div id="spc" style="font-size:40px;font-weight:700">${fmt(spLeft??x[3]*60)}</div><div class="g" style="margin-top:10px"><button class="s" data-a="spt">${spT?'⏸ Pause':'▶ Lancer le chrono'}</button><button class="w" data-a="sportok" ${t.sport&&isT?'disabled':''}>${t.sport&&isT?'Fait aujourd’hui ✓':'J’ai terminé (+60 XP)'}</button></div></div>
-<div class="c"><h3>💧 Hydratation (${wc}/8)</h3><p class="mu">L’alcool déshydrate. Touche chaque verre bu : à 8, ta quête eau est validée.</p><div class="wgrid">${[...Array(8)].map((_,i)=>`<div class="wcup ${i<wc?'on':''}" data-a="water" data-v="${i+1}"><div style="font-size:22px">${i<wc?'🥤':'🫙'}</div><div style="font-size:11px;font-weight:700">${i+1}</div></div>`).join('')}</div></div>
-<div class="c"><h3>🌿 Ton bilan détox</h3><div class="g3"><div class="c" style="margin:0;text-align:center"><b style="font-size:18px">${Math.floor(s.h)}</b><div class="mu" style="font-size:12px">h de repos pour ton foie</div></div><div class="c" style="margin:0;text-align:center"><b style="font-size:18px">${s.days}</b><div class="mu" style="font-size:12px">nuits sans alcool</div></div><div class="c" style="margin:0;text-align:center"><b style="font-size:18px">${tw}</b><div class="mu" style="font-size:12px">verres d’eau bus</div></div></div></div>
-<div class="c"><h3>🥗 Carburant sobre</h3>${DETOX_MEALS.map(m=>`<p style="margin:8px 0"><b>${m[0]}</b><br><span class="mu">${m[1]}</span></p>`).join('')}<button class="f w" style="margin-top:8px" data-a="mockmodal">🍹 Ouvrir le bar à mocktails</button></div>
-<div class="c"><h3>Mes 7 derniers jours de sport</h3><p style="font-size:22px;letter-spacing:2px">${wk}</p><p class="mu">Même 10 minutes comptent. Un jour manqué n’efface rien.</p></div>`}
-const CR=/suicid|me tuer|en finir|mourir|plus envie de vivre|me faire du mal|disparaître/i;
-let tk={r:'',c:false,l:false},cs=dk(),dl=false,DI=null,rec=null;
-function qdate(){const v=$('#qd').value;return!v||v==dk()?Date.now():new Date(v+'T00:00:00').getTime()}
-try{if(typeof claude!='undefined')claude.use('dictation').then(d=>{DI=d;if(d){d.onFinal(({text})=>{const e=$('#tx');if(e)e.value+=(e.value?' ':'')+text});d.onState(({state})=>{dl=state=='listening';const b=$('#mic');if(b)b.textContent=dl?'⏹ Stop':'🎤 Parler'})}}).catch(()=>{})}catch(e){}
-const pick=a=>a[Math.floor(Math.random()*a.length)];
-// --- Aubin hors-ligne : écoute active, jamais de réponse vide ---
-function localReply(t){const n=S.name||'toi',st=stat(),d=st.days,x=t.toLowerCase(),has=r=>r.test(x);
-if(CR.test(x))return{t:`${n}, ce que tu écris compte énormément. Tu n’as pas à porter ça seul·e : appelle le 3114 (24h/24, gratuit), ou le 112 si tu es en danger. Une vraie voix t’aidera mieux ce soir. Je reste là aussi.`,a:'crisis'};
-if(has(/tremblement|convuls|hallucin|malaise|confus|palpitation/))return{t:'Ces signes peuvent être dangereux pendant un sevrage. Appelle le 15 maintenant, ou demande à quelqu’un de rester avec toi. Ta sécurité passe avant tout.',a:'crisis'};
-if(has(/envie|craqu|tent[ée]|besoin de boire|boire un/))return{t:pick([`Une envie, c’est une vague : elle monte, elle culmine, elle redescend, souvent en 15 minutes. Tu l’as vue venir et tu m’en parles, c’est exactement ce qu’il faut. On la surfe ensemble ?`,`Je t’entends, ${n}. Pendant que la vague passe, occupe tes mains et ta tête. Qu’est-ce qui l’a déclenchée : un lieu, une heure, une émotion ?`]),a:'sos'};
-if(has(/\bbu\b|rechute|craqué|déconn|écart|pêch/))return{t:`Merci de me le dire sans te cacher. Un écart ne détruit pas tes ${st.sober} jours sobres : ils restent à toi. Mange, bois de l’eau, dors, et on repart. Qu’est-ce qui s’est passé juste avant ?`,a:'slip'};
-if(has(/triste|déprim|seul|vide|nul|honte|culpab|angoiss|peur|stress|anxi/))return{t:pick([`Ce que tu ressens est lourd, et tu as bien fait de l’écrire. Tu n’as pas à aller bien pour continuer d’avancer. Qu’est-ce qui pèse le plus en ce moment ?`,`Merci de me faire confiance. Les émotions fortes ramènent souvent l’envie de boire, et ça ne dit rien de ta valeur. Raconte-moi ce qui s’est passé aujourd’hui ?`]),a:'occ'};
-if(has(/colère|énervé|marre|dispute|furieux/))return{t:'La colère fatigue le corps et pousse parfois vers le verre. Avant de décider quoi que ce soit, marche 10 minutes dehors, puis écris-moi ce qui t’a mis dans cet état.',a:'occ'};
-if(has(/fier|content|heureux|réussi|super|victoire|ça va bien/))return{t:`Ça fait vraiment plaisir à lire ! ${d>0?d+' jour'+(d>1?'s':'')+' d’affilée, c’est ton travail.':'Tu viens de commencer, et c’est déjà énorme.'} Qu’est-ce qui t’a le plus aidé aujourd’hui ?`,a:null};
-if(has(/fatigu|dorm|insomn|sommeil|nuit/))return{t:'Le sommeil est souvent perturbé les premières semaines, puis il se répare. Évite les écrans une heure avant, essaie une tisane et des étirements doux. Tu dors comment ces derniers temps ?',a:null};
-return{t:pick([`Je t’écoute, ${n}. Dis-m’en un peu plus : comment tu te sens, là, maintenant ?`,`Merci de te confier. Je suis là, sans jugement. Qu’est-ce qui t’a traversé l’esprit aujourd’hui ?`,`Je note tout ça. Sur une échelle de 0 à 10, ton envie de boire est à combien en ce moment ?`]),a:null}}
-// --- IA réelle via TON proxy (la clé reste côté serveur) ---
-async function askAubin(){const last=S.chat[S.chat.length-1].t,local=localReply(last);if(local.a=='crisis')return local;
-const td=dk();if(S.ai.k!=td)S.ai={k:td,n:0};
-if(AI_ENDPOINT&&(S.premium||S.ai.n<FREE_AI)){for(let i=0;i<2;i++){try{const c=new AbortController(),to=setTimeout(()=>c.abort(),12000),st=stat();
-const r=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({messages:S.chat.slice(-10).map(m=>({role:m.r,content:m.t})),context:{name:S.name,days:st.days,sober:st.sober}})});
-clearTimeout(to);if(!r.ok)throw 0;const j=await r.json();if(j.reply){S.ai.n++;return{t:j.reply,a:local.a}}}catch(e){}}}
-else if(AI_ENDPOINT&&!S.premium)local.up=true;
-return local}
-async function comfort(t){return localReply(t).t}
-const CHATACT={sos:'⚔️ Ouvrir « Envie »',slip:'😅 Noter un écart sans honte',occ:'🎲 M’occuper 5 min'};
-function talk(){const td=dk(),q=dk(new Date(S.start)),l=S.logs[cs]||{};
-const cells=[...Array(35)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-20+i);const k=dk(d),g=S.logs[k],bg=g?.drank===true?'var(--ac)':g?.drank===false?'var(--gr)':'var(--cd)';return`<button class="cell" style="background:${bg};padding:0;box-shadow:none;font-size:15px;opacity:${k>td?.55:1};${k==cs?'outline:3px solid var(--tx)':''}" data-a="cday" data-v="${k}">${k==q?'🏁':d.getDate()}</button>`}).join('');
-const bub=S.chat.map(m=>{const u=m.r=='user';return`<div style="display:flex;justify-content:${u?'flex-end':'flex-start'};margin:6px 0"><div style="max-width:85%;padding:9px 12px;border:3px solid var(--tx);border-radius:16px;background:${u?'var(--gd)':'var(--cd)'};color:${u?'#1d2340':'var(--tx)'}">${u?'':'🐣 '}${esc(m.t)}${m.a&&CHATACT[m.a]?`<br><button class="chip on" style="margin-top:6px" data-a="chatact" data-v="${m.a}">${CHATACT[m.a]}</button>`:''}${m.a=='crisis'?'<br><a class="b w" style="margin-top:6px" href="tel:3114">📞 3114</a> <a class="b r" style="margin-top:6px" href="tel:15">📞 15</a>':''}${m.up?'<br><button class="chip" style="margin-top:6px" data-a="prem">⭐ Réponses IA illimitées</button>':''}</div></div>`}).join('');
-const left=Math.max(0,FREE_AI-(S.ai.k==td?S.ai.n:0));
-return`<div class="c"><div class="row"><h2>💬 Parler à Aubin</h2><span class="mu">${S.premium?'⭐ Premium':AI_ENDPOINT?'IA libre : '+left+' aujourd’hui':'Mode compagnon'}</span></div>
-<div id="chat" style="max-height:340px;overflow:auto;padding:4px">${bub||'<p class="mu">Dis bonjour à Aubin ou choisis une bulle. Il ne juge jamais.</p>'}${tk.l?'<p class="mu">🐣 Aubin écrit…</p>':''}</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"><button class="chip" data-a="qprompt" data-v="Faisons mon bilan du soir : j’ai tenu bon mais je suis fatigué.">🌙 Bilan du soir</button><button class="chip" data-a="qprompt" data-v="J’ai une envie de boire, aide-moi à penser à autre chose.">⚡ Envie</button><button class="chip" data-a="qprompt" data-v="J’ai déconné et je culpabilise.">💙 Dédramatiser</button></div>
-<div style="display:flex;gap:8px;align-items:flex-end"><textarea id="tx" rows="2" placeholder="Écris ou dicte…" style="flex:1"></textarea><div style="display:grid;gap:6px"><button class="s" id="mic" data-a="mic">🎤</button><button data-a="send" ${tk.l?'disabled':''}>➤</button></div></div>
-${S.chat.length?'<button class="chip" style="margin-top:8px" data-a="clrchat">🗑 Effacer la conversation</button>':''}<p class="mu">Compagnon IA : ne remplace pas un professionnel de santé.</p></div>
-<div class="c"><h3>📅 Mon calendrier</h3><p class="mu">🏁 date d’arrêt · vert : sans alcool · rouge : écart</p><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${cells}</div><p><b>${cs}</b> · ${l.drank===true?'😅 Écart dédramatisé.':l.drank===false?'🛡️ Jour sans alcool.':'Aucun bilan noté.'} ${l.mood?'Humeur '+l.mood+'/5.':''} ${l.gage?'Gage : '+esc(l.gage):''}</p></div>`}
-function premiumModal(){modal(`<h2>⭐ Aubin Premium</h2><p>${PRICE}, sans engagement. Tu soutiens le projet et tu débloques :</p><p>💬 Conversations IA illimitées<br>🌈 Accessoires exclusifs pour Aubin<br>📤 Bilan de la semaine à partager avec un proche ou ton médecin</p><div class="warn" style="background:var(--sk)">🛟 Les outils de sécurité restent gratuits pour toujours : bouton Envie, numéros d’urgence, bilan du soir, suivi des jours.</div>${STRIPE_LINK?`<a class="b f w" href="${STRIPE_LINK}" target="_blank" rel="noopener">S’abonner</a>`:'<p class="mu">Paiement bientôt disponible.</p>'}<label>J’ai déjà un code</label><input id="lc" placeholder="Code Premium"><button class="f s" style="margin-top:8px" data-a="lic">Activer</button><button class="f s" style="margin-top:8px" data-a="close">Plus tard</button>`)}
-function premCard(){return`<div class="c" style="background:var(--gd);color:#1d2340"><h3>⭐ Aubin Premium</h3>${S.premium?'<p>Merci pour ton soutien ! Tout est débloqué.</p><button class="f" data-a="report">📤 Partager mon bilan de la semaine</button>':'<p>IA illimitée, accessoires exclusifs, bilan hebdo à partager.</p><button class="f" data-a="prem">Découvrir Premium</button>'}</div>`}
-function sos(){if(!B)return`<div class="c hero"><div class="mon">👹</div><h2>Un monstre d’envie approche ?</h2><p>Une envie dure en général 10 à 20 minutes. Fais-lui perdre des PV en agissant, ou en tenant bon.</p><label>Quel déclencheur ?</label><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center">${TR.map(t=>`<button class="chip ${cur.tr==t?'on':''}" data-a="tr" data-v="${t}">${t}</button>`).join('')}</div><br><button class="f r" data-a="fight">⚔️ Affronter le monstre</button></div>
-${occ()}<div class="c"><h3>📞 Appeler à l’aide</h3>${S.contacts.map(c=>`<a class="b f s" style="margin-bottom:8px" href="tel:${esc(c.t)}">📞 ${esc(c.n)}</a>`).join('')||'<p class="mu">Ajoute une personne de confiance dans « Moi ».</p>'}<a class="b f w" href="tel:0980980930">Alcool Info Service · 09 80 98 09 30</a></div>`;
-return`<div class="c hero"><div class="mon">${B.hp>60?'👹':B.hp>25?'😠':'🥺'}</div><h2>Monstre ${esc(cur.tr||'d’envie')}</h2><div class="bar hp"><i id="hp" style="width:${B.hp}%"></i></div><p class="mu">Il s’affaiblit tout seul avec le temps. Ton rôle : l’aider à tomber plus vite.</p></div>
-${occ()}<div class="c">${ACT.map((a,i)=>`<button class="f ${B.used.includes(i)?'s':'w'}" style="margin-bottom:8px" data-a="hit" data-v="${i}" ${B.used.includes(i)?'disabled':''}>${a[0]} ${a[1]} · −20 PV</button>`).join('')}${S.reasons[0]?`<p class="mu">Ta raison : « ${esc(S.reasons[0])} »</p>`:''}<button class="f r" data-a="slip">J’ai craqué</button></div>`}
-function shop(){const w=S.worn||{};return`<div class="c"><h2>🛍️ Boutique d’Aubin</h2><p class="mu">Tu as 🪙 ${S.gold}. Habille ton compagnon avec tes pièces.</p><div class="g">${ITEMS.map(i=>{const own=S.items.includes(i[0]),on=w[i[4]]==i[0];return`<div class="c" style="text-align:center;margin:0"><div style="font-size:42px">${i[1]}</div><b>${i[2]}</b><br><button class="${own?(on?'w':'s'):''}" style="margin-top:6px" data-a="buy" data-v="${i[0]}">${own?(on?'Porté ✓':'Porter'):(i[5]?'⭐ Premium':'🪙 '+i[3])}</button></div>`}).join('')}</div></div>`}
-function me(){const s=stat();return`${premCard()}<div class="c"><h3>❤️ Mes raisons</h3>${S.reasons.map((r,i)=>`<div class="row" style="margin-bottom:6px"><span>${esc(r)}</span><button class="s" data-a="delr" data-v="${i}" aria-label="Supprimer">✕</button></div>`).join('')}<div class="row"><input id="nr" placeholder="Ajouter une raison"><button data-a="addr">+</button></div></div>
-<div class="c"><h3>📅 Ma date d’arrêt</h3><input id="nd" type="date" value="${dk(new Date(S.start))}"><button class="f" style="margin-top:8px" data-a="setdate">Enregistrer la date</button><p class="mu">Tu peux la choisir dans le futur (jour J) ou dans le passé si tu as déjà arrêté.</p></div>
-<div class="c"><h3>🔁 Mes habitudes à remplacer</h3><p class="mu">Repère les moments où tu buvais d’habitude et choisis quoi faire à la place. Exemple : « le soir en rentrant » → « marche 15 min puis tisane ».</p>${S.habits.map((h,i)=>`<div class="row" style="margin-bottom:6px"><span>${esc(h.w)} → ${esc(h.t)}</span><button class="s" data-a="delh" data-v="${i}" aria-label="Supprimer">✕</button></div>`).join('')}<input id="hw" placeholder="Quand ? (ex : le soir en rentrant)"><input id="ht" style="margin-top:6px" placeholder="Je fais quoi à la place ?"><button class="f" style="margin-top:8px" data-a="addh">Ajouter</button></div>
-<div class="c"><h3>📞 Mes personnes de confiance</h3>${S.contacts.map((c,i)=>`<div class="row" style="margin-bottom:6px"><span>${esc(c.n)} · ${esc(c.t)}</span><button class="s" data-a="delc" data-v="${i}" aria-label="Supprimer">✕</button></div>`).join('')}<div class="g"><input id="cn" placeholder="Prénom"><input id="ct" type="tel" placeholder="Téléphone"></div><button class="f" style="margin-top:8px" data-a="addc">Ajouter</button></div>
-<div class="c"><h3>💪 Mon corps étape par étape</h3>${HEALTH.map(h=>`<p style="opacity:${s.h>=h[0]?1:.5}"><b>${s.h>=h[0]?'✅':'🔒'} ${h[1]}</b><br><span class="mu">${h[2]}</span></p>`).join('')}<p class="mu">Repères généraux : chaque corps a son rythme.</p></div>
-<div class="c"><h3>🆘 Aide humaine</h3><p>Alcool Info Service : <a href="tel:0980980930">09 80 98 09 30</a> (7j/7, anonyme). Urgence : <a href="tel:15">15</a> / <a href="tel:112">112</a>. Idées noires : <a href="tel:3114">3114</a> (24h/24).</p></div>
-<button class="f w" data-a="sum">📋 Copier un résumé pour mon médecin</button><button class="f s" style="margin-top:10px" data-a="reset">Tout effacer</button>`}
-function slip(){clearInterval(bt);cur.gageIdx=Math.floor(Math.random()*GAGES.length);cur.gageDone=false;slipModal()}
-function slipModal(){const g=GAGES[cur.gageIdx];modal(`<h2>Merci d’être honnête 💙</h2><p>Ici, zéro honte ! Un écart n’efface ni tes jours sobres cumulés, ni ton compagnon. Pour que ton cerveau ne culpabilise pas, tire un <b>petit gage rigolo</b> :</p>
-<div class="gage-box"><div style="font-size:38px">${g[0]}</div><b>${g[1]}</b><p style="margin:6px 0;font-size:14px">${g[2]}</p><div class="g" style="margin-top:8px"><button class="s" data-a="rerollgage">🎲 Autre gage</button><button ${cur.gageDone?'disabled':''} data-a="donegage">${cur.gageDone?'✅ Validé (+40 XP)':'🎯 Je le fais (+40 XP)'}</button></div></div>
-<div class="warn">Si tu bois beaucoup au quotidien, ne coupe pas d’un coup sans avis médical. Tremblements, malaise ou confusion : <a href="tel:15">15</a>.</div>
-<label>Quel a été le déclencheur ?</label><div style="display:flex;flex-wrap:wrap;gap:6px">${TR.map(t=>`<button class="chip ${cur.tr==t?'on':''}" data-a="tr" data-v="${t}">${t}</button>`).join('')}</div>
-<label>Combien as-tu bu ? <span class="mu">(facultatif, juste pour toi)</span></label><div style="display:flex;flex-wrap:wrap;gap:6px">${['Un peu','Pas mal','Beaucoup','Je ne sais pas'].map(a=>`<button class="chip ${cur.amt==a?'on':''}" data-a="amt" data-v="${a}">${a}</button>`).join('')}</div>
-${S.shield>0?'<button class="f w" style="margin-top:10px" data-a="slipok" data-v="1">🛡️ Utiliser mon bouclier : ma série est sauvée</button>':''}
-<button class="f s" style="margin-top:8px" data-a="slipok" data-v="0">Je repars de jour 0, avec mes acquis (+30 XP)</button><button class="f s" style="margin-top:8px" data-a="close">Annuler</button>`)}
-const A={
-tab(v){tab=v;render()},close,slip,
-start(){S={name:$('#nm').value.trim(),cost:(+$('#co').value||0)/7,habits:[],notes:[],lvl:'doux',start:qdate(),best:0,xp:0,gold:20,logs:{},cr:[],slips:0,gagesDone:0,chat:[],ai:{k:'',n:0},premium:false,shield:1,items:[],worn:{},reasons:$('#rs').value.trim()?[$('#rs').value.trim()]:[],contacts:[],msg:$('#ms').value.trim(),lastSh:0};T().drank=false;save();boom();render();toast('Ton œuf commence à trembler 🥚')},
-talk(){const e=$('#say');if(e)e.textContent=say()},
-rit(v){const t=T();if(t.d.includes(v))return;if(v=='chk')return chkModal();if(v=='mov'&&!t.sport){tab='sport';return render()}if(v=='eau')t.water=8;t.d.push(v);xp(R().find(r=>r[0]==v)[3],'bien joué')},
-chkModal(){chkModal()},
-md(v,el){cur.md=+v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==el))},
-chkok(){const t=T();t.mood=cur.md;t.note=$('#nt').value.trim();t.chk=true;if(t.drank!==true)t.drank=false;t.d.push('chk');close();xp(50,'bilan du soir')},
-chest(){const t=T();t.chest=1;const r=Math.random();let h;if(r<.4){const g=30+Math.floor(Math.random()*40);S.gold+=g;h=`<div class="mon">🪙</div><h2>+${g} pièces !</h2>`}else if(r<.7){S.xp+=90;h='<div class="mon">⚡</div><h2>+90 XP !</h2>'}else{S.gold+=20;h=`<div class="mon">🍹</div><h2>Recette secrète</h2><p>${rnd(MOCK)}</p><p class="mu">+20 🪙</p>`}save();boom();modal(h+'<button class="f w" data-a="close">Trop bien</button>')},
-amt(v,el){cur.amt=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==el))},
-cday(v){cs=v;render()},
-setdate(){const v=$('#nd').value;if(!v)return;S.start=v==dk()?Date.now():new Date(v+'T00:00:00').getTime();save();toast('Date d’arrêt enregistrée');render()},
-note(){const t=($('#tx').value||'').trim();if(!t)return toast('Écris quelques mots d’abord');S.notes.push({k:dk(),t,r:''});tk={r:'',c:CR.test(t),l:false};xp(20,'tu t’es exprimé·e')},
-async comf(){const t=($('#tx').value||'').trim();if(!t)return toast('Écris ou dis quelques mots d’abord');tk={r:'',c:CR.test(t),l:true};render();const r=await comfort(t);S.notes.push({k:dk(),t,r});tk={r,c:CR.test(t),l:false};xp(30,'tu t’es exprimé·e 💙')},
-mic(){if(DI){if(dl){DI.stop()}else{DI.start().catch(()=>toast('Micro indisponible : écris ou utilise le micro de ton clavier'))}return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Dictée indisponible ici : utilise le micro de ton clavier 🎤');if(rec){rec.stop();return}rec=new SR();rec.lang='fr-FR';rec.onresult=e=>{const x=$('#tx');if(x)x.value+=(x.value?' ':'')+e.results[e.results.length-1][0].transcript};rec.onend=()=>{rec=null;const b=$('#mic');if(b)b.textContent='🎤 Parler'};rec.onerror=()=>toast('Micro refusé ou indisponible');try{rec.start();$('#mic').textContent='⏹ Stop'}catch(e){rec=null}},
-lvl(v){S.lvl=v;spLeft=null;clearInterval(spT);spT=null;save();render()},
-spt(){if(spT){clearInterval(spT);spT=null;return render()}const x=SP[S.lvl][new Date().getDay()];if(spLeft==null)spLeft=x[3]*60;spT=setInterval(()=>{spLeft=Math.max(0,spLeft-1);const e=$('#spc');if(e)e.textContent=fmt(spLeft);if(!spLeft){clearInterval(spT);spT=null;toast('Temps écoulé, bravo !')}},1000);render()},
-sportok(){const t=T();if(t.sport)return;t.sport=1;if(!t.d.includes('mov'))t.d.push('mov');clearInterval(spT);spT=null;spLeft=null;boom();xp(60,'sport fait !')},
-occ(v){const p=v=='r'?[Math.floor(Math.random()*4),Math.floor(Math.random()*4)]:v.split('-').map(Number),i=p[0],j=p[1];let sec=300;modal(`<h2>${OCC[i][0]}</h2><h3 style="text-align:center">${OCC[i][j+1]}</h3><div id="ot" style="text-align:center;font-size:40px;font-weight:700">05:00</div><p class="mu" style="text-align:center">Concentre-toi juste sur ça pendant 5 minutes. L’envie va baisser.</p><button class="f w" data-a="occok">J’ai fait ça (+25 XP)</button><button class="f s" style="margin-top:8px" data-a="occ" data-v="r">Autre idée</button><button class="f s" style="margin-top:8px" data-a="close">Fermer</button>`);clearInterval(occT);occT=setInterval(()=>{sec=Math.max(0,sec-1);const e=$('#ot');if(e)e.textContent=fmt(sec)},1000)},
-occok(){clearInterval(occT);if(B){B.hp=Math.max(0,B.hp-20);if(B.hp<=0){S.xp+=25;save();return A.win()}}close();xp(25,'bien occupé !')},
-addh(){const w=$('#hw').value.trim(),t=$('#ht').value.trim();if(w&&t){S.habits.push({w,t});save();render()}},delh(v){S.habits.splice(+v,1);save();render()},
-hab(v){const t=T();t.h=t.h||[];if(t.h.includes(+v))return;t.h.push(+v);xp(30,'habitude remplacée !')},
-tr(v,el){cur.tr=v;el.parentNode.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c==el))},
-fight(){B={hp:100,used:[]};bt=setInterval(()=>{if(!B)return;B.hp=Math.max(0,B.hp-1);const e=$('#hp');if(e)e.style.width=B.hp+'%';if(B.hp<=0)A.win()},6000);render()},
-hit(v){if(!B||B.used.includes(+v))return;B.used.push(+v);B.hp=Math.max(0,B.hp-20);if(B.hp<=0)A.win();else render()},
-win(){clearInterval(bt);B=null;S.cr.push({tr:cur.tr,ok:true});cur.tr=null;boom();xp(60,'monstre vaincu !');modal('<div class="mon">🏆</div><h2>Monstre vaincu !</h2><p>L’envie est retombée, et c’est toi qui l’as fait. +60 XP.</p><button class="f w" data-a="close">Je suis un boss</button>')},
-slipok(v){const s=stat(),t=T();t.drank=true;t.amt=cur.amt||null;cur.amt=null;S.cr.push({tr:cur.tr,ok:false});cur.tr=null;S.slips++;B=null;if(v=='1'){S.shield--;toast('Bouclier utilisé : série sauvée 🛡️')}else{S.best=Math.max(S.best,s.days);S.start=Date.now();S.xp+=30}save();close()},
-buy(v){const i=ITEMS.find(x=>x[0]==v);if(i[5]&&!S.premium&&!S.items.includes(v))return premiumModal();if(!S.items.includes(v)){if(S.gold<i[3])return toast('Pas assez de pièces… continue tes quêtes !');S.gold-=i[3];S.items.push(v);boom()}S.worn[i[4]]=S.worn[i[4]]==v?null:v;save();render()},
-addr(){const v=$('#nr').value.trim();if(v){S.reasons.push(v);save();render()}},delr(v){S.reasons.splice(+v,1);save();render()},
-addc(){const n=$('#cn').value.trim(),t=$('#ct').value.trim();if(n&&t){S.contacts.push({n,t});save();render()}},delc(v){S.contacts.splice(+v,1);save();render()},
-sum(){const s=stat(),x=`Suivi Aubin : ${s.sober} jours sobres au total, série en cours ${s.days} j, ${S.slips} écart(s), ${S.cr.filter(c=>c.ok).length} envie(s) surmontée(s).`;try{navigator.clipboard.writeText(x).then(()=>toast('Résumé copié'),()=>toast(x))}catch(e){toast(x)}},
-reset(){modal('<h2>Tout effacer ?</h2><p>Compagnon, XP et pièces seront supprimés de cet appareil.</p><button class="r f" data-a="reset2">Oui, effacer</button><button class="s f" style="margin-top:8px" data-a="close">Annuler</button>')},
-reset2(){try{localStorage.removeItem(K)}catch(e){}S=null;close()}};
-Object.assign(A,{
-water(v){const t=T(),n=+v;t.water=t.water===n?n-1:n;if(t.water>=8&&!t.d.includes('eau')){t.d.push('eau');boom();return xp(30,'8 verres d’eau, quête validée 💧')}save();toast('💧 '+t.water+'/8 verres');render()},
-selday(v){selDayIdx=+v;spLeft=null;clearInterval(spT);spT=null;render()},
-mockmodal(){modal(`<h2>🍹 Bar à mocktails</h2><p class="mu">Le plaisir de l’apéro, sans gueule de bois demain :</p>${MOCK.map(m=>`<div class="c" style="margin-bottom:8px">${m}</div>`).join('')}<button class="f w" data-a="close">Miam, je teste !</button>`)},
-rerollgage(){cur.gageIdx=(cur.gageIdx+1)%GAGES.length;slipModal()},
-donegage(){if(cur.gageDone)return;cur.gageDone=true;S.gagesDone++;T().gage=GAGES[cur.gageIdx][1];S.xp+=40;S.gold+=10;save();boom();toast('🎯 Gage validé, culpabilité envolée !');slipModal()},
-async send(){const x=$('#tx'),t=(x.value||'').trim();if(!t||tk.l)return;S.chat.push({r:'user',t});S.chat=S.chat.slice(-30);S.notes.push({k:dk(),t,r:''});tk.l=true;save();render();
-const a=await askAubin();S.chat.push({r:'assistant',t:a.t,a:a.a,up:a.up});tk.l=false;S.xp+=15;S.gold+=4;save();render();const c=$('#chat');if(c)c.scrollTop=1e9},
-chatact(v){v=='sos'?(tab='sos',render()):v=='slip'?A.slip():A.occ('r')},
-clrchat(){S.chat=[];save();render()},
-prem(){premiumModal()},
-async lic(){const code=($('#lc').value||'').trim();let ok=false;
-if(LICENSE_ENDPOINT){try{ok=(await(await fetch(LICENSE_ENDPOINT+'?code='+encodeURIComponent(code))).json()).ok}catch(e){}}else ok=code=='AUBIN-DEMO'; /* démo : retire ceci avant publication */
-if(ok){S.premium=true;save();close();boom();toast('⭐ Premium activé, merci !')}else toast('Code invalide')},
-report(){if(!S.premium)return premiumModal();const ks=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return S.logs[dk(d)]}).filter(Boolean),sob=ks.filter(l=>l.drank===false).length,sl=ks.filter(l=>l.drank===true).length,md=ks.filter(l=>l.mood).map(l=>l.mood),av=md.length?(md.reduce((a,b)=>a+b,0)/md.length).toFixed(1):'-',x=`Bilan Aubin (7 jours) : ${sob} jour(s) sans alcool, ${sl} écart(s), humeur moyenne ${av}/5, série actuelle ${stat().days} j.`;
-navigator.share?navigator.share({text:x}).catch(()=>{}):(navigator.clipboard&&navigator.clipboard.writeText(x),toast('Bilan copié'))}
-});
-function chkModal(){modal(`<h2>Bilan du soir 🌙</h2><label>Mon humeur</label><div style="display:flex;gap:8px">${[1,2,3,4,5].map(i=>`<button class="chip ${i==3?'on':''}" data-a="md" data-v="${i}">${['😞','😕','😐','🙂','😄'][i-1]}</button>`).join('')}</div><label>Un mot sur ma journée</label><input id="nt" placeholder="Une victoire, une difficulté…"><button class="f w" style="margin-top:14px" data-a="chkok">Valider (+50 XP)</button><button class="s f" style="margin-top:8px" data-a="close">Plus tard</button>`)}
-document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a])A[a.dataset.a](a.dataset.v,a)});
-document.addEventListener('change',e=>{if(e.target.classList.contains('sx'))$('#wr').style.display=[...document.querySelectorAll('.sx')].some(c=>c.checked)?'block':'none'});
-if(S){S.habits=S.habits||[];S.notes=S.notes||[];S.lvl=S.lvl||'doux';S.chat=S.chat||[];S.ai=S.ai||{k:'',n:0};S.premium=!!S.premium;S.gagesDone=S.gagesDone||0}
-if(S){const s=stat(),g=Math.floor(s.days/7);if(g>(S.lastSh||0)){S.shield=Math.min(2,S.shield+g-(S.lastSh||0));S.lastSh=g;save()}}
-render();
-</script></body></html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Toi &amp; Toi — Ton espace gratuit et sans jugement</title>
+  <meta name="theme-color" content="#FAF8F5">
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFEA;
+      --sage: #5A8770;
+      --sage-light: #EBF3EE;
+      --sage-dark: #436855;
+      --peach: #D98A6C;
+      --peach-light: #FDF1EC;
+      --sky: #6A8EAE;
+      --sky-light: #EDF3F8;
+      --text: #2C3531;
+      --text-soft: #66736E;
+      --border: #E8E2DA;
+      --shadow: 0 8px 28px rgba(44, 53, 49, 0.06);
+      --radius: 22px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: var(--bg);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Typography & Buttons */
+    h1 { font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; }
+    h2 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; }
+    h3 { font-size: 1rem; font-weight: 600; }
+    p { color: var(--text-soft); font-size: 0.96rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease, opacity 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--sage); color: #fff; }
+    .btn-primary:hover { background: var(--sage-dark); }
+    .btn-peach { background: var(--peach); color: #fff; }
+    .btn-soft { background: var(--surface-soft); color: var(--text); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--text); }
+    .btn-ghost { background: transparent; color: var(--text-soft); padding: 8px 14px; }
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 8px 14px; font-size: 0.85rem; }
+
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(232, 226, 218, 0.7);
+      margin-bottom: 16px;
+    }
+
+    .card-soft {
+      background: var(--sage-light);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-peach {
+      background: var(--peach-light);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    /* Onboarding */
+    .onboarding {
+      padding: 28px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--border);
+      transition: all 0.3s ease;
+    }
+    .dot.active { width: 26px; background: var(--sage); }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .choice-chip {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.92rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .choice-chip.selected {
+      border-color: var(--sage);
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      font-weight: 500;
+    }
+
+    input[type="text"], input[type="number"], input[type="time"], input[type="password"], textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: var(--sage); }
+
+    /* Avatar & Camera */
+    .avatar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--sage-light), var(--peach-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: breathe 4.8s ease-in-out infinite;
+    }
+
+    .avatar-ring.small {
+      width: 96px;
+      height: 96px;
+      padding: 4px;
+    }
+
+    .avatar-ring.speaking {
+      animation: speakPulse 1.1s ease-in-out infinite;
+      box-shadow: 0 0 0 10px rgba(90, 135, 112, 0.14);
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--surface-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 3rem;
+    }
+    .avatar-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .camera-box {
+      width: 100%;
+      max-width: 260px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #1e2422;
+      margin: 12px auto;
+      position: relative;
+      border: 4px solid var(--sage-light);
+    }
+    .camera-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    /* Main Shell */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(232, 226, 218, 0.6);
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .sos-pill {
+      background: var(--peach);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(217, 138, 108, 0.3);
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 16px 16px 96px;
+      overflow-y: auto;
+    }
+
+    /* Chat with self */
+    .dialogue-header {
+      text-align: center;
+      padding: 6px 0 14px;
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .bubble {
+      max-width: 86%;
+      padding: 12px 15px;
+      border-radius: 18px;
+      font-size: 0.93rem;
+      line-height: 1.48;
+      animation: fadeIn 0.25s ease;
+    }
+    .bubble-double {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 6px;
+      color: var(--text);
+    }
+    .bubble-me {
+      align-self: flex-end;
+      background: var(--sage);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .quick-prompts::-webkit-scrollbar { display: none; }
+    .quick-chip {
+      white-space: nowrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .quick-chip:hover { border-color: var(--sage); color: var(--sage-dark); }
+
+    .chat-input-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+    }
+    .chat-input-bar input {
+      border: none;
+      padding: 8px 10px;
+      background: transparent;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--surface-soft);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 1.05rem;
+    }
+    .icon-btn.recording {
+      background: var(--peach);
+      color: #fff;
+      animation: speakPulse 1s infinite;
+    }
+    .icon-btn.send { background: var(--sage); color: #fff; }
+
+    /* Calendar */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      background: var(--surface-soft);
+      color: var(--text-soft);
+      position: relative;
+    }
+    .cal-day.empty { background: transparent; }
+    .cal-day.today { border: 2px solid var(--sage); color: var(--text); font-weight: 600; }
+    .cal-day.win { background: var(--sage); color: #fff; }
+    .cal-day.slip { background: var(--peach-light); color: var(--peach); border: 1px dashed var(--peach); }
+
+    /* Resources */
+    .resource-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .resource-item span { font-size: 0.82rem; color: var(--text-soft); display: block; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 12px;
+      z-index: 25;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 12px;
+    }
+    .nav-item.active { color: var(--sage-dark); font-weight: 600; }
+    .nav-icon { font-size: 1.25rem; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 53, 49, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg);
+      border-radius: 28px;
+      padding: 22px 20px 26px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+
+    /* Breath Circle */
+    .breath-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      border: 3px solid var(--sage);
+      margin: 18px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      color: var(--sage-dark);
+      transition: transform 4s ease-in-out;
+    }
+    .breath-circle.inhale { transform: scale(1.28); }
+    .breath-circle.exhale { transform: scale(0.92); }
+
+    .proof-item {
+      background: var(--surface-soft);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .proof-date { font-size: 0.75rem; color: var(--text-soft); margin-bottom: 4px; }
+
+    .helpline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+    @keyframes speakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+
+    <!-- ==================== ONBOARDING ==================== -->
+    <section id="screen-onboarding" class="onboarding hidden">
+      <div>
+        <div class="progress-dots">
+          <div class="dot active" id="dot-0"></div>
+          <div class="dot" id="dot-1"></div>
+          <div class="dot" id="dot-2"></div>
+          <div class="dot" id="dot-3"></div>
+        </div>
+
+        <!-- Step 0: Welcome -->
+        <div id="ob-step-0">
+          <div style="font-size: 2.4rem; margin-bottom: 12px;">🌿</div>
+          <h1>Bienvenue ici.</h1>
+          <p style="margin-top: 14px; font-size: 1rem; color: var(--text);">
+            Si tu es arrivé jusqu'ici, c'est que tu as déjà reconnu qu'il y a quelque chose à regarder en face. Rien que ça, c'est déjà un grand pas.
+          </p>
+          <p style="margin-top: 12px;">
+            Cet espace est 100 % gratuit, à but humanitaire, sans jugement et sans compte à créer. Rien de ce que tu écris ou prends en photo ne quitte ton téléphone.
+          </p>
+          <div style="margin-top: 22px;">
+            <label style="font-size: 0.88rem; color: var(--text-soft); display: block; margin-bottom: 6px;">Comment tu veux que je t'appelle ? (prénom ou surnom)</label>
+            <input type="text" id="ob-name" placeholder="Ex : Alex, Sam, ou laisse vide">
+          </div>
+        </div>
+
+        <!-- Step 1: Addiction & Soft Goal -->
+        <div id="ob-step-1" class="hidden">
+          <h1>En quoi je peux t'aider ?</h1>
+          <p style="margin-top: 6px;">Choisis ce qui pèse le plus en ce moment. Zéro étiquette, zéro tabou.</p>
+          <div class="choice-grid" id="ob-addictions"></div>
+          <p style="margin-top: 14px; font-size: 0.9rem;">Et aujourd'hui, tu te sens plutôt comment face à ça ?</p>
+          <div class="choice-list" id="ob-goals"></div>
+        </div>
+
+        <!-- Step 2: Contre-addiction -->
+        <div id="ob-step-2" class="hidden">
+          <h1>Ta contre-addiction</h1>
+          <p style="margin-top: 8px;">
+            Au lieu de juste te priver, on va remplacer l'envie par ce qui te fait vraiment du bien. Qu'est-ce qui te plaît ou te vide la tête ?
+          </p>
+          <div class="choice-list" id="ob-counters"></div>
+        </div>
+
+        <!-- Step 3: Photo & Avatar -->
+        <div id="ob-step-3" class="hidden">
+          <h1>Pourquoi une photo de toi ?</h1>
+          <div class="card-soft" style="margin-top: 12px;">
+            <p style="color: var(--text); font-size: 0.93rem;">
+              Parce que ce que tu traverses ne regarde personne d'autre que toi. Ce n'est pas une bataille contre le reste du monde : c'est une discussion entre toi et toi.
+            </p>
+            <p style="margin-top: 8px; font-size: 0.88rem;">
+              On transforme ta photo en un double dessiné, plus doux et moins impressionnant qu'un miroir. Ta photo reste uniquement sur ton téléphone, personne d'autre ne la verra jamais.
+            </p>
+          </div>
+
+          <div class="avatar-stage">
+            <div id="ob-camera-wrap" class="camera-box hidden">
+              <video id="ob-video" autoplay playsinline muted></video>
+            </div>
+            <div id="ob-avatar-preview" class="avatar-ring">
+              <div class="avatar-img" id="ob-avatar-img">🙂</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 10px;">
+            <button class="btn btn-soft btn-sm" id="btn-start-cam">📷 Ouvrir la caméra</button>
+            <button class="btn btn-primary btn-sm hidden" id="btn-snap-cam">✨ Prendre la photo</button>
+            <label class="btn btn-soft btn-sm" style="cursor: pointer;">
+              🖼️ Choisir une photo
+              <input type="file" id="ob-file-input" accept="image/*" class="hidden">
+            </label>
+          </div>
+          <div style="text-align: center; margin-top: 10px;">
+            <button class="btn btn-ghost btn-sm hidden" id="btn-toggle-style">Passer en photo douce</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 24px; display: flex; gap: 10px; align-items: center;">
+        <button class="btn btn-ghost hidden" id="ob-prev">Retour</button>
+        <button class="btn btn-primary btn-block" id="ob-next">Continuer</button>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="screen-main" class="hidden" style="display: flex; flex-direction: column; min-height: 100vh;">
+      <header class="topbar">
+        <div class="streak-pill" id="top-streak-btn">
+          <span>📅</span>
+          <span id="top-streak-text">Jour 0</span>
+        </div>
+        <button class="sos-pill" id="btn-open-sos">⚡ J'ai une envie (5s)</button>
+      </header>
+
+      <main class="main-content">
+
+        <!-- TAB 1: DIALOGUE AVEC SOI-MÊME -->
+        <section id="tab-dialogue">
+          <div id="morning-banner" class="card-peach hidden">
+            <p style="color: var(--text); font-size: 0.92rem;" id="morning-banner-text"></p>
+            <button class="btn btn-soft btn-sm" style="margin-top: 10px;" id="btn-close-banner">On repart ensemble</button>
+          </div>
+
+          <div class="dialogue-header">
+            <div class="avatar-stage" style="margin: 4px 0 8px;">
+              <div class="avatar-ring" id="main-avatar-ring">
+                <div class="avatar-img" id="main-avatar-img">🙂</div>
+              </div>
+            </div>
+            <h2 id="dialogue-title">Toi face à toi</h2>
+            <p style="font-size: 0.85rem; margin-top: 2px;" id="dialogue-subtitle">Parle-moi naturellement, sans filtre.</p>
+            <div style="margin-top: 8px; display: flex; justify-content: center; gap: 8px;">
+              <button class="btn btn-soft btn-sm" id="btn-mute-voice">🔊 Voix activée</button>
+              <button class="btn btn-soft btn-sm" id="btn-quick-win">✅ Valider aujourd'hui</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px;">
+            <div class="chat-box" id="chat-box"></div>
+
+            <div class="quick-prompts">
+              <button class="quick-chip" data-msg="Je suis chez des potes, on me propose de craquer et j'ai du mal à dire non">🍺 Piège social</button>
+              <button class="quick-chip" data-msg="Je sens une envie qui monte là tout de suite">🌊 Envie qui monte</button>
+              <button class="quick-chip" data-msg="J'ai fait un écart, je m'en veux un peu">🌧️ J'ai fait un écart</button>
+              <button class="quick-chip" data-msg="Aujourd'hui je tiens bon et ça fait du bien">☀️ Belle journée</button>
+            </div>
+
+            <div class="chat-input-bar">
+              <button class="icon-btn" id="btn-mic" title="Parler au micro">🎙️</button>
+              <input type="text" id="chat-input" placeholder="Parle ou écris à ton double...">
+              <button class="icon-btn send" id="btn-send" title="Envoyer">➤</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: CALENDRIER & BOÎTE À PREUVES -->
+        <section id="tab-calendar" class="hidden">
+          <div class="card-soft">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <p style="font-size: 0.82rem; color: var(--sage-dark);" id="cal-today-label">Aujourd'hui</p>
+                <h1 id="cal-streak-big" style="color: var(--sage-dark); margin-top: 2px;">0 jour de victoire</h1>
+              </div>
+              <div style="font-size: 2rem;">🌱</div>
+            </div>
+            <p id="cal-cheer-msg" style="margin-top: 8px; color: var(--text); font-size: 0.92rem;"></p>
+            <div style="display: flex; gap: 8px; margin-top: 14px;">
+              <button class="btn btn-primary btn-sm" style="flex: 1;" id="btn-cal-win">✅ Journée réussie</button>
+              <button class="btn btn-outline btn-sm" style="flex: 1;" id="btn-cal-slip">🌧️ J'ai fait un écart</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="cal-header">
+              <button class="btn btn-ghost btn-sm" id="cal-prev-month">◀</button>
+              <h3 id="cal-month-title">Mois</h3>
+              <button class="btn btn-ghost btn-sm" id="cal-next-month">▶</button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <p style="font-size: 0.8rem; margin-top: 12px; text-align: center;">
+              Vert : journée gagnée · Pointillés pêche : écart assumé (ton histoire reste intacte).
+            </p>
+          </div>
+
+          <div class="card" id="optional-savings-card" style="display: none;">
+            <h3>Tes repères récupérés (optionnel)</h3>
+            <p style="margin-top: 6px; color: var(--sage-dark); font-size: 1.05rem;" id="savings-text"></p>
+          </div>
+
+          <div class="card">
+            <h3>Ta boîte à preuves</h3>
+            <p style="font-size: 0.86rem; margin-top: 4px; margin-bottom: 12px;">
+              Note une petite victoire ou un ressenti positif. Ton double te ressortira tes propres mots quand tu doutes.
+            </p>
+            <div style="display: flex; gap: 8px; margin-bottom: 14px;">
+              <input type="text" id="proof-input" placeholder="Ex : Ce soir j'ai marché 15 min, je suis fier de moi">
+              <button class="btn btn-primary btn-sm" id="btn-add-proof">Garder</button>
+            </div>
+            <div id="proof-list"></div>
+          </div>
+        </section>
+
+        <!-- TAB 3: TERRAIN DE JEU (CONTRE-ADDICTION) -->
+        <section id="tab-playground" class="hidden">
+          <div class="card-soft">
+            <h2>Ton terrain de jeu</h2>
+            <p style="margin-top: 4px; color: var(--text);">
+              Quand l'envie arrive, on ne reste pas dans le vide : on bascule vers ce qui te fait du bien, gratuitement et sans pression.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Pause respiration en direct (1 min)</h3>
+            <p style="font-size: 0.86rem; margin-top: 4px;">Inspire quand le cercle grandit, expire doucement quand il se referme.</p>
+            <div class="breath-circle" id="play-breath-circle">Prêt ?</div>
+            <div style="text-align: center;">
+              <button class="btn btn-primary btn-sm" id="btn-start-breath">Lancer 1 minute calme</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🏃 Bouger / Sport (gratuit)</h3>
+            <p style="font-size: 0.84rem; margin: 4px 0 12px;">Pour évacuer la tension vite fait, même sans matériel.</p>
+            <a class="resource-item" href="https://www.youtube.com/watch?v=t36_btJ2arY" target="_blank" rel="noopener">
+              <div>5 min Easy Fitness débutant<span>Séance express avec Move Your Fit</span></div>
+              <span>↗</span>
+            </a>
+            <a class="resource-item" href="https://www.youtube.com/watch?v=IT94xC35u6k" target="_blank" rel="noopener">
+              <div>20 min corps entier débutant<span>À la maison sans matériel (MadFit)</span></div>
+              <span>↗</span>
+            </a>
+            <a class="resource-item" href="https://www.puregym.com/free-workouts/" target="_blank" rel="noopener">
+              <div>Catalogue d'exercices gratuits<span>Par zone du corps et niveau (PureGym)</span></div>
+              <span>↗</span>
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>🍳 Cuisiner &amp; boissons sans alcool</h3>
+            <p style="font-size: 0.84rem; margin: 4px 0 12px;">Occuper les mains et se faire plaisir tout de suite.</p>
+            <a class="resource-item" href="https://www.youtube.com/watch?v=P6W8kwmwcno" target="_blank" rel="noopener">
+              <div>Cuisiner en moins de 25 min<span>Idées simples et rapides</span></div>
+              <span>↗</span>
+            </a>
+            <div class="resource-item" style="display: block;">
+              <div>🍋 Idée express : Eau pétillante + citron pressé + menthe + gingembre</div>
+              <span style="margin-top: 4px;">Frais, piquant en gorge, casse direct l'automatisme de l'apéro.</span>
+            </div>
+            <div class="resource-item" style="display: block;">
+              <div>🫖 Idée soir : Infusion verveine-citron ou rooibos vanille bien chaud</div>
+              <span style="margin-top: 4px;">Occupe les mains et pose une ambiance calme.</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>🌿 Souffler, respirer ou balade calme</h3>
+            <p style="font-size: 0.84rem; margin: 4px 0 12px;">Quand tu n'as pas envie de sport, juste besoin de descendre en pression.</p>
+            <a class="resource-item" href="https://www.youtube.com/watch?v=bM7dmDGmxUc" target="_blank" rel="noopener">
+              <div>Cohérence cardiaque guidée (5 min)<span>Repère visuel calme sur YouTube</span></div>
+              <span>↗</span>
+            </a>
+            <a class="resource-item" href="https://www.youtube.com/results?search_query=meditation+guidee+10+minutes+detente" target="_blank" rel="noopener">
+              <div>Méditation détente 10 min<span>S'asseoir et laisser passer la vague</span></div>
+              <span>↗</span>
+            </a>
+            <a class="resource-item" href="https://www.youtube.com/results?search_query=sons+de+pluie+calme+detente" target="_blank" rel="noopener">
+              <div>Sons de pluie et ambiance calme<span>Pour changer l'atmosphère de la pièce</span></div>
+              <span>↗</span>
+            </a>
+            <div class="resource-item" style="display: block;">
+              <div>🚶 Balade sensorielle sans chrono (10 min)</div>
+              <span style="margin-top: 4px;">Sors marcher doucement et repère 3 choses que tu vois, 2 sons que tu entends, 1 sensation sur ta peau.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: AIDE & REPÈRES -->
+        <section id="tab-help" class="hidden">
+          <div class="card-peach">
+            <h3>Tu n'es jamais seul</h3>
+            <p style="margin-top: 6px; color: var(--text); font-size: 0.9rem;">
+              Cette appli est un compagnon du quotidien, pas un médecin. Si le manque physique est fort ou que tu as besoin d'une vraie voix humaine, ces lignes sont gratuites et anonymes.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom: 10px;">Numéros d'aide gratuits</h3>
+            <a class="helpline" href="tel:0980980930">
+              <div>Alcool info service<span style="display:block;font-size:0.8rem;color:var(--text-soft);">7j/7 de 8h à 23h · Anonyme</span></div>
+              <span>0 980 980 930</span>
+            </a>
+            <a class="helpline" href="tel:3989">
+              <div>Tabac info service<span style="display:block;font-size:0.8rem;color:var(--text-soft);">Lun-Sam de 8h à 20h · Gratuit</span></div>
+              <span>39 89</span>
+            </a>
+            <a class="helpline" href="tel:0800231313">
+              <div>Drogues info service<span style="display:block;font-size:0.8rem;color:var(--text-soft);">7j/7 · Anonyme et gratuit</span></div>
+              <span>0 800 23 13 13</span>
+            </a>
+            <a class="helpline" href="tel:3114">
+              <div>Prévention suicide / détresse<span style="display:block;font-size:0.8rem;color:var(--text-soft);">24h/24 et 7j/7 · Gratuit</span></div>
+              <span>3114</span>
+            </a>
+            <a class="helpline" href="tel:112">
+              <div>Urgences médicales<span style="display:block;font-size:0.8rem;color:var(--text-soft);">En cas de malaise ou urgence vitale</span></div>
+              <span>15 / 112</span>
+            </a>
+          </div>
+
+          <div class="card">
+            <h3>Rappel quotidien dans ton agenda</h3>
+            <p style="font-size: 0.85rem; margin: 4px 0 12px;">
+              Choisis ton heure sensible (ex : 18h30) pour poser un petit rappel discret dans le calendrier de ton téléphone.
+            </p>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input type="time" id="reminder-time" value="18:30">
+              <button class="btn btn-primary btn-sm" id="btn-export-ics">Ajouter (.ics)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Compteur d'économies (optionnel)</h3>
+            <p style="font-size: 0.85rem; margin: 4px 0 10px;">Active-le uniquement si ça te motive. Sinon laisse-le éteint.</p>
+            <label style="display: flex; align-items: center; gap: 10px; font-size: 0.92rem; margin-bottom: 10px;">
+              <input type="checkbox" id="opt-savings-toggle" style="width: auto;"> Afficher mes euros économisés
+            </label>
+            <input type="number" id="opt-daily-cost" placeholder="Coût estimé par jour en € (ex : 8)" min="0" step="1">
+          </div>
+
+          <div class="card">
+            <h3>Changer ma photo / mon double</h3>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;">
+              <label class="btn btn-soft btn-sm" style="cursor: pointer;">
+                🖼️ Nouvelle photo
+                <input type="file" id="settings-file-input" accept="image/*" class="hidden">
+              </label>
+              <button class="btn btn-soft btn-sm" id="btn-settings-toggle-style">Basculer dessiné / photo douce</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Option avancée : connecter ta clé Gemini</h3>
+            <p style="font-size: 0.84rem; margin: 4px 0 10px;">
+              L'appli fonctionne déjà toute seule sans rien payer. Si tu veux brancher une clé API Gemini personnelle (stockée uniquement sur ton appareil), colle-la ici :
+            </p>
+            <div style="display: flex; gap: 8px;">
+              <input type="password" id="gemini-key-input" placeholder="Clé API Gemini (optionnel)">
+              <button class="btn btn-soft btn-sm" id="btn-save-key">OK</button>
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 10px;">
+            <button class="btn btn-ghost btn-sm" id="btn-reset-all" style="color: var(--peach);">Tout remettre à zéro sur cet appareil</button>
+          </div>
+        </section>
+
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-item active" data-tab="dialogue">
+          <span class="nav-icon">💬</span>
+          <span>Toi &amp; Moi</span>
+        </button>
+        <button class="nav-item" data-tab="calendar">
+          <span class="nav-icon">📅</span>
+          <span>Calendrier</span>
+        </button>
+        <button class="nav-item" data-tab="playground">
+          <span class="nav-icon">🌿</span>
+          <span>Terrain de jeu</span>
+        </button>
+        <button class="nav-item" data-tab="help">
+          <span class="nav-icon">🤝</span>
+          <span>Aide &amp; Repères</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== MODAL: DÉCLIC 5 SECONDES ==================== -->
+    <div id="modal-sos" class="modal-backdrop hidden">
+      <div class="modal-sheet">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <h2>Déclic 5 secondes</h2>
+          <button class="btn btn-ghost btn-sm" id="btn-close-sos">Fermer</button>
+        </div>
+
+        <div class="card-peach">
+          <p style="font-size: 0.82rem; color: var(--peach); text-transform: uppercase; letter-spacing: 0.04em;">Geste immédiat</p>
+          <h3 id="sos-action-title" style="margin-top: 4px; color: var(--text);"></h3>
+          <p id="sos-action-desc" style="margin-top: 6px; color: var(--text);"></p>
+        </div>
+
+        <div id="sos-medical-note" class="card-soft hidden" style="border: 1px solid var(--peach);">
+          <p style="color: var(--text); font-size: 0.88rem;">
+            Pour les opiacés ou un sevrage fort, ne reste pas seul face au manque physique. Appelle gratuitement Drogues Info Service (0 800 23 13 13) ou les secours (15 / 112) si tu ne te sens pas bien.
+          </p>
+        </div>
+
+        <div style="text-align: center; margin: 14px 0;">
+          <div style="font-size: 2.2rem; font-weight: 600; color: var(--sage-dark);" id="sos-timer-display">60 s</div>
+          <p style="font-size: 0.86rem;">Une vague d'envie dure quelques minutes. On la laisse passer ensemble.</p>
+          <div style="display: flex; gap: 8px; justify-content: center; margin-top: 12px;">
+            <button class="btn btn-primary btn-sm" id="btn-sos-start-timer">Lancer le chrono 60s</button>
+            <button class="btn btn-soft btn-sm" id="btn-sos-go-play">Aller sur mon terrain de jeu</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 14px; margin-bottom: 0;">
+          <h3>Petit bilan après le geste</h3>
+          <p style="font-size: 0.86rem; margin: 4px 0 10px;">Est-ce que l'envie a un peu bougé ?</p>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-primary btn-sm" style="flex:1;" id="btn-sos-better">Oui, c'est redescendu</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" id="btn-sos-still">Encore présente</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Offscreen Canvas for stylized avatar -->
+  <canvas id="avatar-canvas" width="260" height="260" class="hidden"></canvas>
+
+  <script>
+    const STORAGE_KEY = 'toi_et_toi_v1';
+
+    const ADDICTIONS = [
+      { id: 'alcool', label: 'Alcool', icon: '🍷', reflexTitle: 'Bois un grand verre d\'eau bien fraîche d\'un trait', reflexDesc: 'L\'eau froide dans la gorge et l\'estomac casse direct le réflexe physique et change le goût en bouche.' },
+      { id: 'cigarette', label: 'Cigarette / Nicotine', icon: '🚬', reflexTitle: 'Inspire 4 secondes, expire 6 secondes comme dans une paille', reflexDesc: 'Fais-le 3 fois de suite et bois une gorgée d\'eau fraîche pour casser le geste automatique de la main.' },
+      { id: 'sucre', label: 'Sucre / Fringales', icon: '🍫', reflexTitle: 'Brosse-toi les dents ou croque un truc à la menthe forte', reflexDesc: 'La menthe envoie au cerveau un signal de fin de repas qui coupe net l\'envie de sucré. Ajoute un grand verre d\'eau.' },
+      { id: 'ecrans', label: 'Écrans / Jeux / Achats', icon: '📱', reflexTitle: 'Pose ton téléphone écran retourné et passe de l\'eau froide sur tes poignets', reflexDesc: 'Ramène tout de suite ton attention dans le concret de ton corps, loin de l\'écran.' },
+      { id: 'sport', label: 'Sport compulsif', icon: '🏃', reflexTitle: 'Assieds-toi, pose tes deux mains sur ton ventre', reflexDesc: 'Fais trois respirations lentes pour couper le moteur et autoriser ton corps à souffler.' },
+      { id: 'drogues', label: 'Drogues / Opiacés', icon: '⚠️', reflexTitle: 'Passe de l\'eau glacée sur ton visage ou tes poignets', reflexDesc: 'L\'eau froide ralentit le rythme cardiaque en quelques secondes. Appelle ensuite un proche ou une ligne gratuite.', medical: true },
+      { id: 'autre', label: 'Travail / Autre habitude', icon: '🌀', reflexTitle: 'Lève-toi et change de pièce pendant 60 secondes', reflexDesc: 'Casse le décor tout de suite, étire tes épaules et prends trois grandes respirations.' }
+    ];
+
+    const GOALS = [
+      { id: 'main', label: 'J\'ai l\'impression de perdre un peu la main avec ça' },
+      { id: 'place', label: 'Ça prend trop de place dans mes journées' },
+      { id: 'souffler', label: 'Je voudrais souffler, diminuer ou reprendre le contrôle' }
+    ];
+
+    const COUNTERS = [
+      { id: 'sport', label: '🏃 Bouger / faire un peu de sport' },
+      { id: 'cuisine', label: '🍳 Cuisiner ou préparer une boisson maison' },
+      { id: 'calme', label: '🌿 Souffler, respirer ou faire une balade calme' },
+      { id: 'creer', label: '🎨 Bricoler, lire, créer ou occuper mes mains' }
+    ];
+
+    let state = {
+      onboarded: false,
+      name: '',
+      addiction: 'alcool',
+      goal: 'souffler',
+      counter: 'calme',
+      avatarCartoon: '',
+      avatarSoft: '',
+      avatarMode: 'cartoon', // 'cartoon' | 'soft'
+      days: {}, // 'YYYY-MM-DD': 'win' | 'slip'
+      proofs: [], // { date, text }
+      chat: [], // { sender: 'double'|'me', text }
+      voiceOn: true,
+      showSavings: false,
+      dailyCost: 8,
+      geminiKey: ''
+    };
+
+    let obStep = 0;
+    let camStream = null;
+    let calViewDate = new Date();
+    let sosInterval = null;
+    let breathInterval = null;
+
+    // Helpers
+    const $ = id => document.getElementById(id);
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function yesterdayISO() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // Avatar Stylization (Cartoon / Pastel Illustration filter)
+    function processAvatarImage(imgSource) {
+      const canvas = $('avatar-canvas');
+      const ctx = canvas.getContext('2d');
+      const size = 260;
+
+      const sw = imgSource.videoWidth || imgSource.naturalWidth || imgSource.width;
+      const sh = imgSource.videoHeight || imgSource.naturalHeight || imgSource.height;
+      const minSide = Math.min(sw, sh);
+      const sx = (sw - minSide) / 2;
+      const sy = (sh - minSide) / 2;
+
+      // 1. Soft photo version
+      ctx.save();
+      ctx.clearRect(0, 0, size, size);
+      ctx.filter = 'brightness(1.04) contrast(0.96) saturate(0.92)';
+      ctx.drawImage(imgSource, sx, sy, minSide, minSide, 0, 0, size, size);
+      ctx.restore();
+      state.avatarSoft = canvas.toDataURL('image/jpeg', 0.82);
+
+      // 2. Illustrated / Cartoon version (posterized warm pastel)
+      ctx.save();
+      ctx.clearRect(0, 0, size, size);
+      ctx.filter = 'contrast(1.18) saturate(1.15) brightness(1.06)';
+      ctx.drawImage(imgSource, sx, sy, minSide, minSide, 0, 0, size, size);
+      ctx.restore();
+
+      const imgData = ctx.getImageData(0, 0, size, size);
+      const data = imgData.data;
+      const levels = 6;
+      const step = 255 / (levels - 1);
+
+      for (let i = 0; i < data.length; i += 4) {
+        // Gentle posterization + warm cream tint
+        let r = Math.round(data[i] / step) * step;
+        let g = Math.round(data[i + 1] / step) * step;
+        let b = Math.round(data[i + 2] / step) * step;
+        data[i] = Math.min(255, r * 0.92 + 20);
+        data[i + 1] = Math.min(255, g * 0.91 + 18);
+        data[i + 2] = Math.min(255, b * 0.88 + 14);
+      }
+      ctx.putImageData(imgData, 0, 0);
+
+      // Soft illustration frame
+      ctx.strokeStyle = 'rgba(90, 135, 112, 0.35)';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.arc(size / 2, size / 2, size / 2 - 4, 0, Math.PI * 2);
+      ctx.stroke();
+
+      state.avatarCartoon = canvas.toDataURL('image/jpeg', 0.82);
+      state.avatarMode = 'cartoon';
+      saveState();
+      renderAvatars();
+    }
+
+    function renderAvatars() {
+      const src = state.avatarMode === 'cartoon' ? state.avatarCartoon : state.avatarSoft;
+      const html = src ? `<img src="${src}" alt="Ton double">` : '🙂';
+      $('ob-avatar-img').innerHTML = html;
+      $('main-avatar-img').innerHTML = html;
+
+      if (src) {
+        $('btn-toggle-style').classList.remove('hidden');
+        $('btn-toggle-style').textContent = state.avatarMode === 'cartoon' ? 'Passer en photo douce' : 'Passer en double dessiné';
+      }
+    }
+
+    // Onboarding setup
+    function initOnboarding() {
+      $('ob-addictions').innerHTML = ADDICTIONS.map(a => `
+        <button class="choice-chip ${state.addiction === a.id ? 'selected' : ''}" data-add="${a.id}">
+          <span>${a.icon}</span><span>${a.label}</span>
+        </button>
+      `).join('');
+
+      $('ob-goals').innerHTML = GOALS.map(g => `
+        <button class="choice-chip ${state.goal === g.id ? 'selected' : ''}" data-goal="${g.id}">
+          <span>${g.label}</span>
+        </button>
+      `).join('');
+
+      $('ob-counters').innerHTML = COUNTERS.map(c => `
+        <button class="choice-chip ${state.counter === c.id ? 'selected' : ''}" data-counter="${c.id}">
+          <span>${c.label}</span>
+        </button>
+      `).join('');
+
+      $('ob-addictions').onclick = e => {
+        const btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        state.addiction = btn.dataset.add;
+        initOnboarding();
+      };
+      $('ob-goals').onclick = e => {
+        const btn = e.target.closest('[data-goal]');
+        if (!btn) return;
+        state.goal = btn.dataset.goal;
+        initOnboarding();
+      };
+      $('ob-counters').onclick = e => {
+        const btn = e.target.closest('[data-counter]');
+        if (!btn) return;
+        state.counter = btn.dataset.counter;
+        initOnboarding();
+      };
+    }
+
+    function updateObView() {
+      for (let i = 0; i < 4; i++) {
+        $('ob-step-' + i).classList.toggle('hidden', i !== obStep);
+        $('dot-' + i).classList.toggle('active', i === obStep);
+      }
+      $('ob-prev').classList.toggle('hidden', obStep === 0);
+      $('ob-next').textContent = obStep === 3 ? 'Commencer avec mon double' : 'Continuer';
+    }
+
+    function stopCamera() {
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+      }
+      $('ob-camera-wrap').classList.add('hidden');
+      $('btn-snap-cam').classList.add('hidden');
+      $('ob-avatar-preview').classList.remove('hidden');
+    }
+
+    $('btn-start-cam').onclick = async () => {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+        $('ob-video').srcObject = camStream;
+        $('ob-camera-wrap').classList.remove('hidden');
+        $('btn-snap-cam').classList.remove('hidden');
+        $('ob-avatar-preview').classList.add('hidden');
+      } catch (err) {
+        alert('La caméra n\'est pas accessible ici. Tu peux choisir une photo depuis ton appareil ou passer cette étape.');
+      }
+    };
+
+    $('btn-snap-cam').onclick = () => {
+      processAvatarImage($('ob-video'));
+      stopCamera();
+    };
+
+    function handleFileUpload(inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => processAvatarImage(img);
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    $('ob-file-input').onchange = e => handleFileUpload(e.target);
+    $('settings-file-input').onchange = e => handleFileUpload(e.target);
+
+    $('btn-toggle-style').onclick = () => {
+      state.avatarMode = state.avatarMode === 'cartoon' ? 'soft' : 'cartoon';
+      saveState();
+      renderAvatars();
+    };
+    $('btn-settings-toggle-style').onclick = () => {
+      if (!state.avatarCartoon && !state.avatarSoft) return;
+      state.avatarMode = state.avatarMode === 'cartoon' ? 'soft' : 'cartoon';
+      saveState();
+      renderAvatars();
+    };
+
+    $('ob-next').onclick = () => {
+      if (obStep === 0) state.name = $('ob-name').value.trim();
+      if (obStep < 3) {
+        obStep++;
+        updateObView();
+      } else {
+        stopCamera();
+        state.onboarded = true;
+        if (state.chat.length === 0) {
+          const helloName = state.name ? ' ' + state.name : '';
+          state.chat.push({
+            sender: 'double',
+            text: `Salut${helloName}, c'est toi. On est entre nous ici, zéro jugement. Comment tu te sens aujourd'hui, et qu'est-ce qui se passe dans ta tête en ce moment ?`
+          });
+        }
+        saveState();
+        enterMainApp();
+      }
+    };
+
+    $('ob-prev').onclick = () => {
+      stopCamera();
+      if (obStep > 0) { obStep--; updateObView(); }
+    };
+
+    // ==================== STREAK & CALENDAR ====================
+    function computeStats() {
+      const entries = Object.entries(state.days);
+      const totalWins = entries.filter(([, v]) => v === 'win').length;
+
+      // Current consecutive wins up to today or yesterday
+      let streak = 0;
+      const d = new Date();
+      if (state.days[todayISO()] !== 'win') {
+        d.setDate(d.getDate() - 1);
+      }
+      while (true) {
+        const iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        if (state.days[iso] === 'win') {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return { streak, totalWins };
+    }
+
+    function getCheerMessage(streak, totalWins) {
+      if (streak >= 30) return `Putain, ${streak} jours d'affilée ! Un mois entier que tu tiens le cap. Regarde le chemin parcouru, c'est énorme.`;
+      if (streak >= 14) return `${streak} jours ! Deux semaines de victoires, tu es en train de recâbler tes habitudes pour de vrai.`;
+      if (streak >= 7) return `Une semaine complète (${streak} jours) ! Aujourd'hui c'est génial, sois fier de toi.`;
+      if (streak >= 3) return `${streak} jours déjà ! Chaque case verte sur ce calendrier, c'est toi qui reprends la main.`;
+      if (streak >= 1) return `Jour ${streak} validé ! Le plus dur c'est de démarrer, et tu l'as fait.`;
+      if (totalWins > 0) return `Tu as déjà ${totalWins} journée${totalWins > 1 ? 's' : ''} de victoire derrière toi. Aujourd'hui est une nouvelle page.`;
+      return `Valide ta première journée dès que tu te sens prêt. Un pas après l'autre.`;
+    }
+
+    function renderCalendar() {
+      const { streak, totalWins } = computeStats();
+      const label = streak > 0 ? `${streak} jour${streak > 1 ? 's' : ''}` : `${totalWins} victoire${totalWins > 1 ? 's' : ''}`;
+      $('top-streak-text').textContent = label;
+      $('cal-streak-big').textContent = streak > 0
+        ? `${streak} jour${streak > 1 ? 's' : ''} de suite`
+        : `${totalWins} journée${totalWins > 1 ? 's' : ''} gagnée${totalWins > 1 ? 's' : ''}`;
+
+      const now = new Date();
+      $('cal-today-label').textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+      $('cal-cheer-msg').textContent = getCheerMessage(streak, totalWins);
+
+      // Savings optional
+      if (state.showSavings && totalWins > 0) {
+        $('optional-savings-card').style.display = 'block';
+        const euros = Math.round(totalWins * (Number(state.dailyCost) || 0));
+        $('savings-text').textContent = `Environ ${euros} € gardés dans ta poche sur tes ${totalWins} journées gagnées.`;
+      } else {
+        $('optional-savings-card').style.display = 'none';
+      }
+
+      // Month Grid
+      const year = calViewDate.getFullYear();
+      const month = calViewDate.getMonth();
+      const monthName = calViewDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+      $('cal-month-title').textContent = monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+      const firstDay = new Date(year, month, 1);
+      const startDow = (firstDay.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const tISO = todayISO();
+
+      let html = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map(d => `<div class="cal-dow">${d}</div>`).join('');
+      for (let i = 0; i < startDow; i++) html += `<div class="cal-day empty"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const status = state.days[iso] || '';
+        const isToday = iso === tISO ? 'today' : '';
+        html += `<div class="cal-day ${status} ${isToday}">${day}</div>`;
+      }
+      $('cal-grid').innerHTML = html;
+      renderProofs();
+    }
+
+    function markToday(type) {
+      state.days[todayISO()] = type;
+      saveState();
+      renderCalendar();
+
+      if (type === 'win') {
+        const { streak } = computeStats();
+        const msg = streak > 1
+          ? `Putain, ${streak} jours ! Aujourd'hui c'est une vraie victoire. Garde bien cette sensation dans un coin de ta tête.`
+          : `Bravo, journée validée ! Tu viens de poser une première brique solide.`;
+        pushDoubleMessage(msg);
+      } else {
+        const proof = state.proofs.length ? ` Rappelle-toi ce que tu avais écrit : "${state.proofs[0].text}".` : '';
+        pushDoubleMessage(`Écoute, c'est pas grave. Tu es humain, ça fait partie du processus. On n'efface rien de ce que tu as déjà réussi avant.${proof} On se repose, et demain on repart tranquillement ensemble.`);
+      }
+    }
+
+    $('btn-cal-win').onclick = () => markToday('win');
+    $('btn-quick-win').onclick = () => { markToday('win'); };
+    $('btn-cal-slip').onclick = () => { markToday('slip'); switchTab('dialogue'); };
+    $('cal-prev-month').onclick = () => { calViewDate.setMonth(calViewDate.getMonth() - 1); renderCalendar(); };
+    $('cal-next-month').onclick = () => { calViewDate.setMonth(calViewDate.getMonth() + 1); renderCalendar(); };
+    $('top-streak-btn').onclick = () => switchTab('calendar');
+
+    // Proofs
+    function renderProofs() {
+      if (!state.proofs.length) {
+        $('proof-list').innerHTML = `<p style="font-size: 0.85rem;">Aucune note pour l'instant. Ajoute une petite victoire quand tu en vis une.</p>`;
+        return;
+      }
+      $('proof-list').innerHTML = state.proofs.map(p => `
+        <div class="proof-item">
+          <div class="proof-date">${escapeHtml(p.date)}</div>
+          <div>${escapeHtml(p.text)}</div>
+        </div>
+      `).join('');
+    }
+
+    $('btn-add-proof').onclick = () => {
+      const val = $('proof-input').value.trim();
+      if (!val) return;
+      state.proofs.unshift({
+        date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }),
+        text: val
+      });
+      $('proof-input').value = '';
+      saveState();
+      renderProofs();
+    };
+
+    // ==================== DIALOGUE & VOICE ====================
+    function speakText(text) {
+      if (!state.voiceOn || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'fr-FR';
+      utter.rate = 0.98;
+      utter.onstart = () => $('main-avatar-ring').classList.add('speaking');
+      utter.onend = () => $('main-avatar-ring').classList.remove('speaking');
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderChat() {
+      const box = $('chat-box');
+      box.innerHTML = state.chat.map(m => `
+        <div class="bubble ${m.sender === 'me' ? 'bubble-me' : 'bubble-double'}">
+          ${escapeHtml(m.text)}
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function pushDoubleMessage(text) {
+      state.chat.push({ sender: 'double', text });
+      if (state.chat.length > 40) state.chat = state.chat.slice(-40);
+      saveState();
+      renderChat();
+      speakText(text);
+    }
+
+    function generateLocalReply(userMsg) {
+      const m = userMsg.toLowerCase();
+      const addObj = ADDICTIONS.find(a => a.id === state.addiction) || ADDICTIONS[0];
+      const counterObj = COUNTERS.find(c => c.id === state.counter) || COUNTERS[2];
+
+      // 1. Social trap / anticipation
+      if (/(pote|ami|soirée|chez |propose|bière|apéro|bar|invit|dire non)/.test(m)) {
+        return `Attends, attends, te stresse pas. On va gérer ça ensemble tranquillement. Déjà, tu as eu le bon réflexe de venir me parler avant. Essaie une de ces trois pistes : 1) Demande direct un grand verre d'eau pétillante avec du citron pour avoir quelque chose en main. 2) Dis simplement "pas ce soir, je lève le pied cette semaine", sans te justifier. 3) Sors prendre l'air 2 minutes si la pression monte. Dis-moi laquelle tu vas tenter là tout de suite ?`;
+      }
+
+      // 2. Slip / guilt
+      if (/(craqué|écart|bu |fumé|fauté|honte|nul|échoué|raté|faible)/.test(m)) {
+        const proofLine = state.proofs.length
+          ? ` Souviens-toi de ce que tu t'étais écrit : "${state.proofs[0].text}".`
+          : '';
+        return `Écoute, c'est pas grave. Vraiment. Ça arrive, c'est humain, ça fait partie du processus. Tu n'as rien gâché et tu n'as pas effacé tes efforts d'avant.${proofLine} Ne reste pas dans la culpabilité : bois un grand verre d'eau, souffle un coup, et demain on repart ensemble.`;
+      }
+
+      // 3. Craving right now
+      if (/(envie|craving|manque|dur|tiens plus|fringale|clope|verre)/.test(m)) {
+        return `Ok, on coupe le pilote automatique pendant 5 secondes : ${addObj.reflexTitle.toLowerCase()}. La vague va redescendre dans quelques minutes. Juste après, bascule sur ton terrain de jeu (${counterObj.label.replace(/^[^ ]+ /, '')}). Tu peux aussi appuyer sur "J'ai une envie (5s)" en haut. Dis-moi ce que tu vas faire dans la minute qui vient.`;
+      }
+
+      // 4. Positive / proud
+      if (/(bien|content|fier|réussi|calme|génial|super|tenu|tiens bon)/.test(m)) {
+        return `Ça fait tellement plaisir de t'entendre dire ça ! Profite de ce moment, tu le mérites. Pense à valider ta journée sur le calendrier et à glisser cette phrase dans ta boîte à preuves pour les jours plus gris.`;
+      }
+
+      // 5. Stress / tired / alone
+      if (/(stress|fatigu|seul|ennui|triste|angoiss|nerveu|énerv)/.test(m)) {
+        return `Je comprends, quand la fatigue ou le stress monte, le cerveau cherche la sortie de secours la plus rapide. Avant de céder à l'automatisme, accorde-toi 2 minutes : une respiration lente ou une petite pause sur ton terrain de jeu (${counterObj.label.replace(/^[^ ]+ /, '')}). Qu'est-ce qui te ferait du bien là, tout de suite, sans te faire de mal ?`;
+      }
+
+      // Default warm reflection
+      return `Merci de me le dire franchement. On avance ensemble, sans pression. Là, pour les 15 prochaines minutes, dis-moi un seul petit truc simple que tu vas faire pour prendre soin de toi (boire de l'eau, sortir prendre l'air, cuisiner un truc rapide, ou souffler une minute).`;
+    }
+
+    async function handleUserMessage(text) {
+      const clean = text.trim();
+      if (!clean) return;
+      state.chat.push({ sender: 'me', text: clean });
+      saveState();
+      renderChat();
+      $('chat-input').value = '';
+
+      // Optional live Gemini call if user entered a key
+      if (state.geminiKey) {
+        try {
+          const addObj = ADDICTIONS.find(a => a.id === state.addiction) || ADDICTIONS[0];
+          const prompt = `Tu es le double bienveillant de l'utilisateur (${state.name || 'ami'}), qui se parle à lui-même. Il travaille sur : ${addObj.label}. Ton ton est simple, chaleureux, tutoiement, zéro morale, zéro honte, court (3-4 phrases max). S'il est dans un piège social, rassure-le et propose 2-3 solutions concrètes. S'il a fait un écart, déculpabilise-le totalement. Termine souvent en demandant quel petit geste concret il va faire maintenant. Message de l'utilisateur : "${clean}"`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          const data = await res.json();
+          const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (aiText) {
+            pushDoubleMessage(aiText.replace(/\*\*/g, '').trim());
+            return;
+          }
+        } catch (e) {
+          // fallback to local
+        }
+      }
+
+      setTimeout(() => {
+        pushDoubleMessage(generateLocalReply(clean));
+      }, 450);
+    }
+
+    $('btn-send').onclick = () => handleUserMessage($('chat-input').value);
+    $('chat-input').onkeydown = e => { if (e.key === 'Enter') handleUserMessage($('chat-input').value); };
+    document.querySelectorAll('.quick-chip').forEach(ch => {
+      ch.onclick = () => handleUserMessage(ch.dataset.msg);
+    });
+
+    $('btn-mute-voice').onclick = () => {
+      state.voiceOn = !state.voiceOn;
+      if (!state.voiceOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      $('btn-mute-voice').textContent = state.voiceOn ? '🔊 Voix activée' : '🔇 Voix coupée';
+      saveState();
+    };
+
+    // Speech Recognition (Micro)
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    if (SpeechRec) {
+      recognition = new SpeechRec();
+      recognition.lang = 'fr-FR';
+      recognition.interimResults = false;
+      recognition.onstart = () => $('btn-mic').classList.add('recording');
+      recognition.onend = () => $('btn-mic').classList.remove('recording');
+      recognition.onresult = e => {
+        const transcript = e.results[0][0].transcript;
+        handleUserMessage(transcript);
+      };
+    }
+
+    $('btn-mic').onclick = () => {
+      if (!recognition) {
+        alert('La dictée vocale directe n\'est pas activée sur ce navigateur. Tu peux utiliser le micro du clavier de ton téléphone ou écrire directement.');
+        return;
+      }
+      try { recognition.start(); } catch (e) {}
+    };
+
+    // ==================== SOS 5 SECONDS MODAL ====================
+    function openSosModal() {
+      const addObj = ADDICTIONS.find(a => a.id === state.addiction) || ADDICTIONS[0];
+      $('sos-action-title').textContent = addObj.reflexTitle;
+      $('sos-action-desc').textContent = addObj.reflexDesc;
+      $('sos-medical-note').classList.toggle('hidden', !addObj.medical);
+      $('sos-timer-display').textContent = '60 s';
+      clearInterval(sosInterval);
+      $('modal-sos').classList.remove('hidden');
+    }
+
+    $('btn-open-sos').onclick = openSosModal;
+    $('btn-close-sos').onclick = () => {
+      clearInterval(sosInterval);
+      $('modal-sos').classList.add('hidden');
+    };
+
+    $('btn-sos-start-timer').onclick = () => {
+      clearInterval(sosInterval);
+      let sec = 60;
+      $('sos-timer-display').textContent = sec + ' s';
+      sosInterval = setInterval(() => {
+        sec--;
+        $('sos-timer-display').textContent = sec > 0 ? sec + ' s' : 'Vague passée 🌿';
+        if (sec <= 0) clearInterval(sosInterval);
+      }, 1000);
+    };
+
+    $('btn-sos-go-play').onclick = () => {
+      clearInterval(sosInterval);
+      $('modal-sos').classList.add('hidden');
+      switchTab('playground');
+    };
+
+    $('btn-sos-better').onclick = () => {
+      clearInterval(sosInterval);
+      $('modal-sos').classList.add('hidden');
+      switchTab('dialogue');
+      pushDoubleMessage('Bien joué ! Tu viens de laisser passer la vague sans céder au pilote automatique. Tu peux être fier de ce réflexe.');
+    };
+
+    $('btn-sos-still').onclick = () => {
+      clearInterval(sosInterval);
+      $('modal-sos').classList.add('hidden');
+      switchTab('dialogue');
+      pushDoubleMessage('Ok, l\'envie s\'accroche un peu, c\'est normal. Parle-moi de ce qui te traverse là, ou file faire 5 minutes sur ton terrain de jeu pour changer d\'air.');
+    };
+
+    // ==================== BREATH EXERCISE ====================
+    $('btn-start-breath').onclick = () => {
+      const circle = $('play-breath-circle');
+      if (breathInterval) {
+        clearInterval(breathInterval);
+        breathInterval = null;
+        circle.className = 'breath-circle';
+        circle.textContent = 'Prêt ?';
+        $('btn-start-breath').textContent = 'Lancer 1 minute calme';
+        return;
+      }
+      let step = 0;
+      $('btn-start-breath').textContent = 'Arrêter';
+      const runCycle = () => {
+        if (step >= 12) {
+          clearInterval(breathInterval);
+          breathInterval = null;
+          circle.className = 'breath-circle';
+          circle.textContent = 'Bravo 🌿';
+          $('btn-start-breath').textContent = 'Relancer 1 minute';
+          return;
+        }
+        if (step % 2 === 0) {
+          circle.className = 'breath-circle inhale';
+          circle.textContent = 'Inspire...';
+        } else {
+          circle.className = 'breath-circle exhale';
+          circle.textContent = 'Expire...';
+        }
+        step++;
+      };
+      runCycle();
+      breathInterval = setInterval(runCycle, 5000);
+    };
+
+    // ==================== NAVIGATION & SETTINGS ====================
+    function switchTab(tabName) {
+      ['dialogue', 'calendar', 'playground', 'help'].forEach(t => {
+        $('tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'calendar') renderCalendar();
+    }
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.onclick = () => switchTab(btn.dataset.tab);
+    });
+
+    // ICS Export
+    $('btn-export-ics').onclick = () => {
+      const timeVal = $('reminder-time').value || '18:30';
+      const [hh, mm] = timeVal.split(':');
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//ToiEtToi//FR',
+        'BEGIN:VEVENT',
+        `DTSTART:${y}${m}${d}T${hh}${mm}00`,
+        'RRULE:FREQ=DAILY',
+        'SUMMARY:Petit point avec toi-même 🌿',
+        'DESCRIPTION:Prends 2 minutes pour souffler et parler à ton double.',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rappel-toi-et-toi.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    // Optional savings & key
+    $('opt-savings-toggle').onchange = e => {
+      state.showSavings = e.target.checked;
+      saveState();
+      renderCalendar();
+    };
+    $('opt-daily-cost').oninput = e => {
+      state.dailyCost = Number(e.target.value) || 0;
+      saveState();
+      renderCalendar();
+    };
+    $('btn-save-key').onclick = () => {
+      state.geminiKey = $('gemini-key-input').value.trim();
+      saveState();
+      alert(state.geminiKey ? 'Clé enregistrée uniquement sur cet appareil.' : 'Clé effacée, mode local actif.');
+    };
+    $('btn-reset-all').onclick = () => {
+      if (confirm('Tu veux vraiment tout effacer sur cet appareil et recommencer à zéro ?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      }
+    };
+
+    // ==================== BOOT ====================
+    function enterMainApp() {
+      $('screen-onboarding').classList.add('hidden');
+      $('screen-main').classList.remove('hidden');
+      $('dialogue-title').textContent = state.name ? `${state.name}, face à toi-même` : 'Toi face à toi';
+      $('btn-mute-voice').textContent = state.voiceOn ? '🔊 Voix activée' : '🔇 Voix coupée';
+      $('opt-savings-toggle').checked = !!state.showSavings;
+      $('opt-daily-cost').value = state.dailyCost || 8;
+      $('gemini-key-input').value = state.geminiKey || '';
+
+      // Check if yesterday was a slip -> gentle next-day reassurance
+      if (state.days[yesterdayISO()] === 'slip' && !state.days[todayISO()]) {
+        $('morning-banner-text').textContent = `Nouveau jour, nouvelle page. L'écart d'hier appartient à hier et n'efface rien de ton parcours. On avance tranquillement aujourd'hui.`;
+        $('morning-banner').classList.remove('hidden');
+      }
+      $('btn-close-banner').onclick = () => $('morning-banner').classList.add('hidden');
+
+      renderAvatars();
+      renderChat();
+      renderCalendar();
+    }
+
+    loadState();
+    initOnboarding();
+    if (state.onboarded) {
+      enterMainApp();
+    } else {
+      $('screen-onboarding').classList.remove('hidden');
+      updateObView();
+    }
+  </script>
+</body>
+</html>
