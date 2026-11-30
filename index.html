@@ -3,74 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Toi & Toi</title>
-<meta name="theme-color" content="#F4F7F7">
+<title>Toi &amp; Toi</title>
+<meta name="theme-color" content="#F6F8F7">
 <style>
-:root{--bg:#F4F7F7;--card:#fff;--ink:#14232B;--soft:#5E727B;--line:#E1E8EA;--teal:#1F7A6D;--teal-d:#165A51;--mist:#E2F0ED;--amber:#E8A33D;--rose:#C9605A;--rose-l:#FBECEA}
+:root{
+  --bg:#F6F8F7;--card:#FFFFFF;--ink:#13222A;--soft:#5C707A;--line:#E4ECEE;
+  --teal:#177E70;--teal-d:#105B51;--mist:#E3F2EF;--rose:#C85A53;--rose-l:#FCECEB
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;display:flex;justify-content:center}
+body{
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at top,#EBF4F2 0%,var(--bg) 55%);
+  color:var(--ink);line-height:1.5;display:flex;justify-content:center
+}
 #app{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;position:relative}
 .hidden{display:none!important}
-h1{font:600 1.7rem/1.2 Georgia,serif;letter-spacing:-.01em}
-h2{font-size:1.05rem;font-weight:600}
-p{color:var(--soft);font-size:.95rem}
-button,input{font:inherit;color:inherit}
+h1{font-size:1.65rem;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+h2{font-size:1.05rem;font-weight:650;letter-spacing:-.01em}
+p{color:var(--soft);font-size:.94rem}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0}
-button:focus-visible,input:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.btn{padding:13px 22px;border-radius:14px;background:var(--teal);color:#fff;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.btn{
+  padding:13px 20px;border-radius:16px;background:var(--teal);color:#fff;font-weight:600;
+  box-shadow:0 6px 18px rgba(23,126,112,.18);transition:transform .15s ease,background .2s ease
+}
 .btn:active{transform:scale(.98)}
-.btn.alt{background:var(--mist);color:var(--teal-d)}
-.btn.line{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.btn.sm{padding:9px 14px;font-size:.88rem;border-radius:12px}
+.btn.alt{background:var(--mist);color:var(--teal-d);box-shadow:none}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.sm{padding:9px 14px;font-size:.87rem;border-radius:12px}
 .btn.full{width:100%}
-input[type=text],input[type=time],select{width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:#fff;outline:none;font:inherit}
-input[type=text]:focus,select:focus{border-color:var(--teal)}
-.card{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;border:1px solid var(--line)}
+input[type=text],input[type=time],select{
+  width:100%;padding:12px 15px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fff;outline:none
+}
+input:focus,select:focus{border-color:var(--teal)}
+.card{
+  background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px;
+  border:1px solid var(--line);box-shadow:0 8px 24px rgba(19,34,42,.04)
+}
+.row{display:flex;gap:8px;align-items:center}
+a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 
-/* Avatar */
-.av{width:96px;height:96px;border-radius:50%;overflow:hidden;cursor:pointer;box-shadow:0 8px 24px rgba(20,35,43,.16);flex-shrink:0}
-.av svg{width:100%;height:100%;display:block}
-.halo{padding:8px;border-radius:50%}
-.halo.speaking{animation:talk 1s ease-in-out infinite}
-.eyes{transform-origin:100px 100px;animation:blink 5s infinite}
-.op{opacity:0;transform-box:fill-box;transform-origin:center}
-.halo.speaking .sm{opacity:0}
-.halo.speaking .op{opacity:1;animation:mth .3s ease-in-out infinite alternate}
-@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes mth{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
-@keyframes talk{0%,100%{box-shadow:0 0 0 0 rgba(31,122,109,.32)}50%{box-shadow:0 0 0 14px rgba(31,122,109,0)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.sw{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
-.sw.on{box-shadow:0 0 0 2.5px var(--teal)}
-.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
-.tx{padding:7px 13px;border-radius:999px;background:#fff;border:1.5px solid var(--line);font-size:.85rem}
-.tx.on{border-color:var(--teal);background:var(--mist);color:var(--teal-d);font-weight:600}
-#toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.88rem;z-index:60;max-width:90%;text-align:center}
+/* Persona Badge */
+.persona{
+  width:88px;height:88px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(135deg,#DFF0EC,#F6EFEA);
+  border:2px solid #fff;box-shadow:0 10px 24px rgba(19,34,42,.12);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.persona.sm{width:46px;height:46px;border-radius:15px;box-shadow:0 4px 12px rgba(19,34,42,.08)}
+.persona img{width:100%;height:100%;object-fit:cover;display:block}
+.persona .monogram{font-size:1.35rem;font-weight:700;color:var(--teal-d)}
+.persona.speaking{box-shadow:0 0 0 8px rgba(23,126,112,.16)}
+
+#toast{
+  position:fixed;left:50%;bottom:92px;transform:translateX(-50%);
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;
+  font-size:.86rem;z-index:60;max-width:90%;text-align:center
+}
 
 /* Onboarding */
-#onb{padding:max(36px,env(safe-area-inset-top)) 22px 28px;display:flex;flex-direction:column;height:100%;overflow-y:auto}
-#onb .av{margin:0 0 18px}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 22px}
-.chip{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px;text-align:left;font-size:.93rem}
+#onb{padding:max(32px,env(safe-area-inset-top)) 20px 28px;display:flex;flex-direction:column;height:100%;overflow-y:auto}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 18px}
+.chip{
+  background:#fff;border:1.5px solid var(--line);border-radius:15px;
+  padding:12px;text-align:left;font-size:.9rem;transition:all .15s ease
+}
 .chip.on{border-color:var(--teal);background:var(--mist);color:var(--teal-d);font-weight:600}
 
 /* Top bar & nav */
 .top{display:flex;justify-content:space-between;align-items:center;padding:max(12px,env(safe-area-inset-top)) 16px 10px}
-.streak{background:var(--mist);color:var(--teal-d);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.88rem}
-.sos{background:var(--rose);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.88rem}
+.streak{background:var(--mist);color:var(--teal-d);padding:8px 14px;border-radius:999px;font-weight:600;font-size:.86rem}
+.sos{background:var(--rose);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.86rem;box-shadow:0 6px 16px rgba(200,90,83,.22)}
 main{flex:1;overflow-y:auto;padding:4px 16px 16px;min-height:0}
-nav{display:flex;border-top:1px solid var(--line);background:#fff;padding:6px 6px max(10px,env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;padding:8px;font-size:.78rem;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button span{font-size:1.25rem}
-nav button.on{color:var(--teal-d);font-weight:600}
+nav{
+  display:flex;border-top:1px solid var(--line);background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px);padding:6px 6px max(10px,env(safe-area-inset-bottom))
+}
+nav button{flex:1;background:none;padding:8px;font-size:.76rem;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
+nav button span{font-size:1.2rem}
+nav button.on{color:var(--teal-d);font-weight:650;background:var(--mist)}
 
 /* Chat */
 #t-chat{display:flex;flex-direction:column;height:100%}
-.who{display:flex;flex-direction:column;align-items:center;padding:4px 0 10px}
-.who p{font-size:.82rem;margin-top:4px}
+.who{display:flex;align-items:center;gap:12px;padding:6px 2px 12px}
+.who p{font-size:.84rem;margin-top:2px}
 #msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:9px;padding:4px 2px 10px;min-height:0}
-.b{max-width:86%;padding:11px 14px;border-radius:18px;font-size:.94rem;white-space:pre-wrap}
+.b{max-width:86%;padding:12px 15px;border-radius:18px;font-size:.93rem;white-space:pre-wrap}
 .b.d{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
 .b.m{align-self:flex-end;background:var(--teal);color:#fff;border-bottom-right-radius:5px}
 .quick{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
@@ -82,39 +103,36 @@ nav button.on{color:var(--teal-d);font-weight:600}
 .ib.go{background:var(--teal);color:#fff}
 .ib.rec{background:var(--rose);color:#fff}
 
-/* Calendar */
-.big{font:600 2.2rem/1 Georgia,serif;color:var(--teal-d)}
+/* Calendar & Benefits */
+.big{font-size:2.1rem;font-weight:700;letter-spacing:-.02em;color:var(--teal-d);margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:10px}
 .dw{font-size:.72rem;color:var(--soft)}
-.dy{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.84rem;background:var(--bg);color:var(--soft)}
+.dy{aspect-ratio:1;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:.84rem;background:var(--bg);color:var(--soft)}
 .dy.e{background:none}
 .dy.win{background:var(--teal);color:#fff}
 .dy.slip{background:var(--rose-l);color:var(--rose);border:1px dashed var(--rose)}
 .dy.today{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink);font-weight:700}
 .dy.win.today{color:#fff}
-.proof{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:8px;font-size:.9rem}
+.benefit-now{background:var(--mist);border-radius:15px;padding:13px 14px;margin-top:10px}
+.benefit-now small{display:block;color:var(--teal-d);font-weight:650;font-size:.78rem;margin-bottom:3px}
+.benefit-now p{color:var(--ink);font-size:.91rem}
+.benefit-next{background:var(--bg);border-radius:13px;padding:10px 13px;margin-top:8px;font-size:.85rem;color:var(--soft)}
+.step-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.step-row:last-child{border:0}
+.step-badge{background:var(--bg);color:var(--soft);padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.step-row.done .step-badge{background:var(--teal);color:#fff}
+.step-row.done .step-txt{color:var(--ink)}
+.proof{background:var(--bg);border-radius:13px;padding:11px 13px;margin-top:8px;font-size:.9rem}
 .proof small{display:block;color:var(--soft);font-size:.74rem}
-.row{display:flex;gap:8px}
 .help{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .help:last-child{border:0}
 .help small{display:block;color:var(--soft);font-size:.78rem}
 .help b{color:var(--teal-d);white-space:nowrap}
-
-a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
-.benefit-now{background:var(--mist);border-radius:14px;padding:13px 14px;margin-top:10px}
-.benefit-now small{display:block;color:var(--teal-d);font-weight:600;font-size:.78rem;margin-bottom:3px}
-.benefit-now p{color:var(--ink);font-size:.92rem}
-.benefit-next{background:var(--bg);border-radius:12px;padding:10px 13px;margin-top:8px;font-size:.85rem;color:var(--soft)}
-.step-row{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);font-size:.88rem}
-.step-row:last-child{border:0}
-.step-badge{background:var(--bg);color:var(--soft);padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
-.step-row.done .step-badge{background:var(--teal);color:#fff}
-.step-row.done .step-txt{color:var(--ink)}
 .help .play{width:34px;height:34px;border-radius:50%;background:var(--mist);color:var(--teal-d);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0}
-.tip{background:var(--bg);border-radius:12px;padding:11px 13px;margin-top:10px;font-size:.88rem;color:var(--ink)}
+.tip{background:var(--bg);border-radius:13px;padding:11px 13px;margin-top:10px;font-size:.88rem;color:var(--ink)}
 
 /* Sheet */
-.back{position:fixed;inset:0;background:rgba(20,35,43,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.back{position:fixed;inset:0;background:rgba(19,34,42,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:30}
 .sheet{background:var(--bg);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:22px 20px max(26px,env(safe-area-inset-bottom));max-height:92vh;overflow-y:auto}
 .breath{width:132px;height:132px;border-radius:50%;margin:22px auto;background:var(--mist);border:3px solid var(--teal);display:flex;align-items:center;justify-content:center;color:var(--teal-d);font-weight:600;transition:transform 4s ease-in-out}
 .breath.in{transform:scale(1.25)}
@@ -125,14 +143,31 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 <body>
 <div id="app">
 
-<!-- Onboarding : un seul écran -->
+<!-- Onboarding -->
 <section id="onb" class="hidden">
-  <div class="av"></div>
-  <h1>Ici, c'est toi<br>qui te parles.</h1>
-  <p style="margin-top:12px">Gratuit, sans compte, sans jugement. Tout reste sur ton téléphone.</p>
-  <input type="text" id="o-name" placeholder="Ton prénom (facultatif)" style="margin-top:22px" autocomplete="off">
-  <button class="btn alt sm" id="o-av-edit" style="margin-top:10px;align-self:flex-start">Créer mon avatar</button>
-  <p style="margin-top:22px;color:var(--ink);font-weight:600">Qu'est-ce qui pèse en ce moment ?</p>
+  <div class="row" style="justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+    <div>
+      <h1>Toi &amp; Toi</h1>
+      <p style="margin-top:6px">Gratuit, sans jugement. Tout reste sur ton téléphone.</p>
+    </div>
+    <div class="persona" id="ob-persona"></div>
+  </div>
+
+  <input type="text" id="o-name" placeholder="Ton prénom (facultatif)" autocomplete="off">
+
+  <p style="margin-top:16px;color:var(--ink);font-weight:600">Qui te représente ici ?</p>
+  <div class="chips" style="grid-template-columns:repeat(2,1fr);margin:8px 0 10px" id="o-personas">
+    <button class="chip" data-p="woman">👩 Femme</button>
+    <button class="chip" data-p="man">👨 Homme</button>
+    <button class="chip" data-p="photo">📷 Ma photo</button>
+    <button class="chip" data-p="none">✨ Sans avatar</button>
+  </div>
+  <label class="btn alt sm hidden" id="o-photo-lbl" style="margin-bottom:12px">
+    Choisir une photo
+    <input type="file" id="o-photo" accept="image/*" class="hidden">
+  </label>
+
+  <p style="margin-top:6px;color:var(--ink);font-weight:600">Qu'est-ce qui pèse en ce moment ?</p>
   <div class="chips" id="o-chips"></div>
   <button class="btn full" id="o-go" style="margin-top:auto">Commencer</button>
 </section>
@@ -146,8 +181,11 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
   <main>
     <section id="t-chat">
       <div class="who">
-        <div class="halo" id="halo"><div class="av" id="orb"></div></div>
-        <p id="who-txt">Parle sans filtre, je t'écoute.</p>
+        <div class="persona sm" id="main-persona"></div>
+        <div>
+          <h2 id="who-title">Toi face à toi</h2>
+          <p id="who-txt">Parle sans filtre, on est entre nous.</p>
+        </div>
       </div>
       <div id="msgs"></div>
       <div class="quick">
@@ -213,10 +251,26 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
         <a class="help" href="tel:3114"><div>Détresse / suicide<small>24h/24</small></div><b>3114</b></a>
         <a class="help" href="tel:112"><div>Urgence vitale<small>Malaise, sevrage sévère</small></div><b>15 / 112</b></a>
       </div>
+
       <div class="card">
         <h2>Ce que je travaille</h2>
         <select id="add-sel" style="margin-top:10px"></select>
       </div>
+
+      <div class="card">
+        <h2>Apparence du profil</h2>
+        <div class="chips" style="grid-template-columns:repeat(2,1fr);margin:10px 0" id="h-personas">
+          <button class="chip" data-p="woman">👩 Femme</button>
+          <button class="chip" data-p="man">👨 Homme</button>
+          <button class="chip" data-p="photo">📷 Ma photo</button>
+          <button class="chip" data-p="none">✨ Sans avatar</button>
+        </div>
+        <label class="btn sm alt full">
+          Importer une photo
+          <input type="file" id="h-photo" accept="image/*" class="hidden">
+        </label>
+      </div>
+
       <div class="card">
         <h2>Voix de ton double</h2>
         <select id="voice-sel" style="margin:10px 0"></select>
@@ -226,11 +280,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
         </div>
         <p id="voice-tip" style="font-size:.8rem;margin-top:8px"></p>
       </div>
-      <div class="card">
-        <h2>Mon avatar</h2>
-        <p style="font-size:.86rem;margin:4px 0 10px">Ton double te ressemble : coiffure, teint, lunettes.</p>
-        <button class="btn sm alt full" id="av-edit">Personnaliser</button>
-      </div>
+
       <div class="card">
         <h2>Rappel quotidien</h2>
         <div class="row" style="margin-top:10px"><input type="time" id="rtime" value="18:30"><button class="btn sm" id="ics">Ajouter</button></div>
@@ -246,13 +296,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
   </nav>
 </div>
 
-<div class="back hidden" id="av-sheet"><div class="sheet">
-  <div class="row" style="justify-content:space-between;align-items:center"><h2>Mon avatar</h2><button class="btn sm" id="av-done">Terminé</button></div>
-  <div style="display:flex;justify-content:center;margin:14px 0"><div class="av" style="width:140px;height:140px"></div></div>
-  <div id="av-opts"></div>
-  <label class="btn sm alt full" style="text-align:center;display:block">Deviner depuis une photo<input type="file" id="photo" accept="image/*" class="hidden"></label>
-  <p style="font-size:.78rem;margin-top:8px">Ta photo n'est ni enregistrée ni envoyée : elle sert juste à deviner teint et cheveux.</p>
-</div></div>
 <div id="toast" class="hidden"></div>
 
 <!-- Envie -->
@@ -282,7 +325,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-conten
 </div>
 
 <script>
-const KEY='toi_et_toi_v2';
+const KEY='toi_et_toi_v4';
 const ADD=[
  {id:'alcool',l:'Alcool',vq:'gérer une envie d\'alcool astuces',t:'Bois un grand verre d\'eau très fraîche',d:'Le froid dans la gorge casse le réflexe et change le goût en bouche.',
   b:[
@@ -351,8 +394,9 @@ const ADD=[
     [30,'Jour 30 : l\'ancienne habitude n\'a plus le dernier mot dans ton quotidien.']
   ]}
 ];
-let S={on:0,name:'',add:'alcool',days:{},proofs:[],chat:[],voice:1,vname:'',photo:''};
-let cal=new Date(),showAllBen=false;
+
+let S={on:0,name:'',persona:'woman',photo:'',add:'alcool',days:{},proofs:[],chat:[],voice:1,vname:''};
+let cal=new Date(),showAllBen=false,finalTxt='';
 const $=i=>document.getElementById(i);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 try{const r=localStorage.getItem(KEY);if(r)S={...S,...JSON.parse(r)}}catch(e){}
@@ -360,6 +404,56 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const today=()=>iso(new Date());
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const cur=()=>ADD.find(a=>a.id===S.add)||ADD[0];
+function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),5000)}
+
+/* ---------- Persona ---------- */
+function renderPersona(){
+  const initial=(S.name&&S.name[0])?S.name[0].toUpperCase():'T';
+  let content='';
+  if(S.persona==='photo'&&S.photo){
+    content=`<img src="${S.photo}" alt="Ta photo">`;
+  }else if(S.persona==='woman'){
+    content=`<span style="font-size:1.75rem" aria-hidden="true">👩</span>`;
+  }else if(S.persona==='man'){
+    content=`<span style="font-size:1.75rem" aria-hidden="true">👨</span>`;
+  }else{
+    content=`<span class="monogram">${esc(initial)}</span>`;
+  }
+  $('ob-persona').innerHTML=content;
+  $('main-persona').innerHTML=content;
+
+  const syncChips=id=>{
+    document.querySelectorAll(`#${id} [data-p]`).forEach(b=>b.classList.toggle('on',b.dataset.p===S.persona));
+  };
+  syncChips('o-personas');
+  syncChips('h-personas');
+  $('o-photo-lbl').classList.toggle('hidden',S.persona!=='photo');
+}
+
+function setPersona(p){S.persona=p;save();renderPersona()}
+function handlePhoto(file){
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    const im=new Image();
+    im.onload=()=>{
+      const c=document.createElement('canvas');c.width=c.height=240;
+      const g=c.getContext('2d');
+      const m=Math.min(im.width,im.height);
+      g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,240,240);
+      S.photo=c.toDataURL('image/jpeg',0.85);
+      S.persona='photo';
+      save();renderPersona();
+      toast('Photo enregistrée sur ton appareil.');
+    };
+    im.src=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+$('o-personas').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setPersona(b.dataset.p)};
+$('h-personas').onclick=e=>{const b=e.target.closest('[data-p]');if(b)setPersona(b.dataset.p)};
+$('o-photo').onchange=e=>handlePhoto(e.target.files[0]);
+$('h-photo').onchange=e=>handlePhoto(e.target.files[0]);
 
 /* ---------- Bienfaits jour après jour ---------- */
 function getBenefitInfo(n){
@@ -380,7 +474,7 @@ function drawBenefits(n){
 }
 $('ben-toggle').onclick=()=>{showAllBen=!showAllBen;drawBenefits(stats().n)};
 
-/* ---------- Idées & vidéos (liens de recherche YouTube : ne cassent jamais) ---------- */
+/* ---------- Idées & vidéos ---------- */
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 const PLAY=[
  {h:'🏃 Bouger',p:'Pour évacuer la tension, même sans matériel.',v:[
@@ -407,8 +501,7 @@ function drawPlay(){
   const a=cur();
   $('t-play').innerHTML=`<div class="card"><h2>Pour changer d'air</h2><p style="margin-top:4px;font-size:.88rem">Quand l'envie arrive, on bascule vers ce qui fait du bien. Gratuit, sans pression.</p>
    ${vlink('Pour toi : '+a.l,'Astuces et conseils en vidéo',a.vq)}</div>`
-  +PLAY.map(c=>`<div class="card"><h2>${c.h}</h2><p style="margin:4px 0 4px;font-size:.86rem">${c.p}</p>${c.v.map(x=>vlink(...x)).join('')}${c.tip?`<div class="tip">${esc(c.tip)}</div>`:''}</div>`).join('')
-  +`<p style="font-size:.76rem;text-align:center;padding:0 10px 10px">Chaque lien ouvre une recherche YouTube : les résultats sont toujours à jour, jamais de vidéo supprimée.</p>`;
+  +PLAY.map(c=>`<div class="card"><h2>${c.h}</h2><p style="margin:4px 0 4px;font-size:.86rem">${c.p}</p>${c.v.map(x=>vlink(...x)).join('')}${c.tip?`<div class="tip">${esc(c.tip)}</div>`:''}</div>`).join('');
 }
 
 /* ---------- Voix ---------- */
@@ -425,7 +518,7 @@ function loadVoices(){
   const sel=$('voice-sel');
   sel.innerHTML=voices.length?voices.map(v=>`<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join(''):'<option>Aucune voix française trouvée</option>';
   if(voices.length){sel.value=voices.some(v=>v.name===S.vname)?S.vname:voices[0].name}
-  $('voice-tip').textContent=voices.length?'Les voix « Natural » ou « Premium » sonnent le plus humain.':'Installe une voix française dans les réglages de ton téléphone (Synthèse vocale).';
+  $('voice-tip').textContent=voices.length?'Les voix « Natural » ou « Premium » sonnent le plus humain.':'Installe une voix française dans les réglages de ton téléphone.';
 }
 if(window.speechSynthesis){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function clean(t){
@@ -439,9 +532,9 @@ function speak(text){
   parts.forEach((p,i)=>{
     const u=new SpeechSynthesisUtterance(p.trim());
     u.lang='fr-FR';if(v)u.voice=v;
-    u.rate=.94;u.pitch=1;u.volume=1;
-    if(i===0)u.onstart=()=>$('halo').classList.add('speaking');
-    if(i===parts.length-1){u.onend=u.onerror=()=>$('halo').classList.remove('speaking')}
+    u.rate=.95;u.pitch=1;u.volume=1;
+    if(i===0)u.onstart=()=>$('main-persona').classList.add('speaking');
+    if(i===parts.length-1){u.onend=u.onerror=()=>$('main-persona').classList.remove('speaking')}
     speechSynthesis.speak(u);
   });
 }
@@ -449,66 +542,6 @@ $('voice-sel').onchange=e=>{S.vname=e.target.value;save()};
 $('voice-test').onclick=()=>{const o=S.voice;S.voice=1;speak('Salut, c\'est moi. Je suis là, on avance ensemble.');S.voice=o};
 function voiceLabel(){$('voice-toggle').textContent=S.voice?'Voix activée':'Voix coupée'}
 $('voice-toggle').onclick=()=>{S.voice=S.voice?0:1;if(!S.voice&&window.speechSynthesis)speechSynthesis.cancel();voiceLabel();save()};
-
-/* ---------- Avatar ---------- */
-const SKINS=['#F8DCC6','#F0C29B','#D99A6C','#B8744B','#8A5232','#5E3724'];
-const HAIRC=['#2B1B12','#5A3A22','#A8683A','#D9B26A','#C94F3A','#9AA3AB','#2F5D8A'];
-const BGS=['#CFE8E2','#FBE3C8','#DCD6F2','#F8D5D8','#D6E6F5'];
-const HAIRS=['court','mi-long','long','boucles','chignon','chauve'];
-const ACCS=['aucun','lunettes','rondes'];
-if(!S.av)S.av={skin:SKINS[1],hair:'court',hc:HAIRC[0],acc:'aucun',bg:BGS[0]};
-const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-const shade=(h,k)=>'#'+rgb(h).map(v=>Math.round(v*k).toString(16).padStart(2,'0')).join('');
-function avatarSVG(a){
-  const sk=a.skin,ds=shade(sk,.82),h=a.hc,hb=a.hair==='chauve'?'#4A3328':h;
-  let back='',front=`<path d="M52 98 C48 42 152 42 148 98 C138 74 118 62 100 62 C82 62 62 74 52 98Z" fill="${h}"/>`;
-  if(a.hair==='mi-long')back=`<path d="M46 104 C40 40 160 40 154 104 L158 146 Q100 160 42 146Z" fill="${h}"/>`;
-  else if(a.hair==='long')back=`<path d="M46 104 C40 40 160 40 154 104 L162 190 L38 190Z" fill="${h}"/>`;
-  else if(a.hair==='boucles'){back=[[58,70],[78,52],[100,46],[122,52],[142,70],[50,96],[150,96]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="17" fill="${h}"/>`).join('');front=`<path d="M56 90 C56 66 144 66 144 90 C132 78 68 78 56 90Z" fill="${h}"/>`}
-  else if(a.hair==='chignon')back=`<circle cx="100" cy="34" r="19" fill="${h}"/>`;
-  else if(a.hair==='chauve')front='';
-  let acc='';
-  if(a.acc==='lunettes')acc='<g fill="none" stroke="#1D2A30" stroke-width="3"><rect x="62" y="88" width="34" height="24" rx="9"/><rect x="104" y="88" width="34" height="24" rx="9"/><path d="M96 98H104"/></g>';
-  if(a.acc==='rondes')acc='<g fill="none" stroke="#1D2A30" stroke-width="3"><circle cx="79" cy="100" r="14"/><circle cx="121" cy="100" r="14"/><path d="M93 98H107"/></g>';
-  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="200" fill="${a.bg}"/>${back}
-<rect x="86" y="138" width="28" height="30" rx="8" fill="${ds}"/>
-<path d="M26 200C26 168 62 158 100 158C138 158 174 168 174 200Z" fill="#1F7A6D"/>
-<circle cx="52" cy="102" r="9" fill="${sk}"/><circle cx="148" cy="102" r="9" fill="${sk}"/>
-<ellipse cx="100" cy="98" rx="48" ry="54" fill="${sk}"/>${front}
-<circle cx="66" cy="118" r="8" fill="#F08A8A" opacity=".28"/><circle cx="134" cy="118" r="8" fill="#F08A8A" opacity=".28"/>
-<path d="M68 86Q79 80 90 86M110 86Q121 80 132 86" stroke="${hb}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<g class="eyes"><circle cx="79" cy="100" r="5.5" fill="#2A1E1A"/><circle cx="121" cy="100" r="5.5" fill="#2A1E1A"/><circle cx="81" cy="98" r="1.8" fill="#fff"/><circle cx="123" cy="98" r="1.8" fill="#fff"/></g>
-<path d="M97 112Q100 118 103 112" stroke="${ds}" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path class="sm" d="M84 128Q100 144 116 128" stroke="#7A3B33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-<ellipse class="op" cx="100" cy="133" rx="11" ry="8" fill="#7A2E2E"/>${acc}</svg>`;
-}
-function renderAv(){document.querySelectorAll('.av').forEach(e=>e.innerHTML=avatarSVG(S.av))}
-const OPT=[['skin','Teint','sw',SKINS],['hair','Coiffure','tx',HAIRS],['hc','Cheveux','sw',HAIRC],['acc','Accessoire','tx',ACCS],['bg','Fond','sw',BGS]];
-function drawEditor(){
-  $('av-opts').innerHTML=OPT.map(([k,l,t,vals])=>`<p style="font-size:.82rem">${l}</p><div class="opts">${vals.map(v=>t==='sw'
-    ?`<button class="sw ${S.av[k]===v?'on':''}" data-k="${k}" data-v="${v}" style="background:${v}" aria-label="${l}"></button>`
-    :`<button class="tx ${S.av[k]===v?'on':''}" data-k="${k}" data-v="${v}">${v}</button>`).join('')}</div>`).join('');
-  renderAv();
-}
-function openAv(){drawEditor();$('av-sheet').classList.remove('hidden')}
-$('av-opts').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.av[b.dataset.k]=b.dataset.v;save();drawEditor()}};
-['orb','o-av-edit','av-edit'].forEach(i=>$(i).onclick=openAv);
-document.querySelector('#onb .av').onclick=openAv;
-$('av-done').onclick=()=>{$('av-sheet').classList.add('hidden');save()};
-function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),5500)}
-function nearest(c,list){let b=list[0],d=1e9;list.forEach(x=>{const r=rgb(x),k=(r[0]-c[0])**2+(r[1]-c[1])**2+(r[2]-c[2])**2;if(k<d){d=k;b=x}});return b}
-$('photo').onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=ev=>{const im=new Image();im.onload=()=>{
-    const c=document.createElement('canvas');c.width=c.height=100;const g=c.getContext('2d');
-    const m=Math.min(im.width,im.height);g.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,100,100);
-    const px=(x,y,w,hh)=>{const d=g.getImageData(x,y,w,hh).data,n=d.length/4;let a=0,b=0,k=0;for(let i=0;i<d.length;i+=4){a+=d[i];b+=d[i+1];k+=d[i+2]}return[a/n,b/n,k/n]};
-    S.av.skin=nearest(px(38,48,24,16),SKINS);
-    S.av.hc=nearest(px(30,3,40,9),HAIRC);
-    save();drawEditor();toast('Teint et cheveux devinés. Tu peux tout ajuster.')};im.src=ev.target.result};
-  r.readAsDataURL(f);
-};
 
 /* ---------- Onboarding ---------- */
 function drawChips(){
@@ -521,6 +554,91 @@ $('o-go').onclick=()=>{
   save();start();
 };
 
+/* ---------- Moteur interne ("Mini toi") ---------- */
+function pickVariant(arr,salt){
+  const recent=S.chat.filter(m=>m.s==='d').slice(-4).map(m=>m.t);
+  const candidates=arr.filter(x=>!recent.includes(x));
+  const pool=candidates.length?candidates:arr;
+  const idx=Math.abs((salt||0)+S.chat.length+Math.floor(Math.random()*97))%pool.length;
+  return pool[idx];
+}
+
+function smartReply(msg){
+  const raw=msg.trim();
+  const m=raw.toLowerCase();
+  const a=cur();
+  const{n,wins}=stats();
+  const nm=S.name?` ${S.name}`:'';
+  const proof=S.proofs[0]?` Rappelle-toi ce que tu avais écrit : "${S.proofs[0].t}".`:'';
+  const streakNote=n>0?` Tu es déjà à ${n} jour${n>1?'s':''}, ce n'est pas rien.`:(wins>0?` Tu as déjà ${wins} victoire${wins>1?'s':''} sur ton calendrier.`:'');
+
+  // 0. Sécurité / détresse sévère
+  if(/(suicid|me tuer|en finir|mourir|plus envie de vivre|envie de disparaitre|envie de disparaître)/.test(m)){
+    return `Ce que tu traverses là pèse trop lourd pour le porter seul${nm}. Appelle le 3114, c'est gratuit et dispo 24h sur 24. En cas d'urgence immédiate, appelle le 15 ou le 112. Je reste là, mais va chercher une vraie voix humaine tout de suite.`;
+  }
+
+  // 1. Piège social / invitation / pression des autres
+  if(/(pote|ami|copain|copine|soirée|apéro|apero|bar|invit|propose|bière|biere|verre|clope|joint|dire non|insiste|gens|fête|fete)/.test(m)){
+    return pickVariant([
+      `Attends, te mets pas la pression${nm}. Tu as déjà eu le bon réflexe de venir en parler avant de te laisser embarquer. Prends un grand verre d'eau pétillante ou de soda sans alcool pour avoir un truc en main, et balance un simple "pas ce soir, je lève le pied" sans te justifier pendant dix minutes. Tu tentes lequel ?`,
+      `Ok, on gère le terrain ensemble. Quand les autres poussent à la conso ou à l'écart, le plus simple c'est de garder les mains occupées et de changer de spot deux minutes (prendre l'air, discuter avec quelqu'un de calme). Qu'est-ce que tu vas faire là dans les cinq prochaines minutes ?`,
+      `C'est souvent là que ça se joue : l'ambiance et le regard des autres. Rappelle-toi que tu ne dois d'explications à personne${nm}. Demande une boisson fraîche sans alcool ou recule un peu du groupe. Dis-moi quel geste tu poses maintenant.`
+    ],1);
+  }
+
+  // 2. Écart / culpabilité / honte
+  if(/(craqué|craque|écart|ecart|j'ai bu|fumé|fume|mangé|mange|fauté|faute|honte|nul|raté|rate|faible|m'en veux|culpab|rechute|glissé|glisse)/.test(m)){
+    return pickVariant([
+      `Hé, souffle un coup${nm}. C'est humain, ça arrive, et ça ne fait pas de toi quelqu'un de nul. Un écart, c'est une marche qui glisse, pas tout l'escalier qui s'effondre.${proof} Bois un grand verre d'eau, lâche la culpabilité, et on repart sur la suite aujourd'hui.`,
+      `Ne te casse pas en deux pour ça${nm}. La honte ne fait jamais avancer personne, alors qu'un petit pas de plus si. Tu n'as pas effacé tes efforts d'avant.${streakNote} Qu'est-ce que tu fais de doux pour toi là tout de suite ?`,
+      `Ok, c'est arrivé. On ne va pas te faire la morale ni effacer ton histoire. Le vrai piège après un écart, c'est de tout lâcher parce qu'on s'en veut.${proof} Respire, pose ce qui s'est passé, et dis-moi ce que tu fais pour la prochaine heure.`
+    ],2);
+  }
+
+  // 3. Envie soudaine / fringale / manque
+  if(/(envie|manque|craving|fringale|tiens plus|pulsion|besoin de|tentation|dur là|dur la)/.test(m)){
+    return pickVariant([
+      `Ok, on coupe le pilote automatique pendant cinq secondes : ${a.t.toLowerCase()}. ${a.d} Une vague d'envie monte fort puis redescend si tu lui laisses un peu d'air. Tu appuies sur le bouton rouge en haut ou tu vas voir l'onglet Idées ?`,
+      `Je sens que ça tire fort là${nm}. Ne cherche pas à gagner la guerre en une seconde : fais juste le geste de cinq secondes (${a.t.toLowerCase()}) et laisse passer la vague. Dis-moi ce que tu vas faire dans la minute qui vient.`,
+      `Quand l'envie tape à la porte, le cerveau veut une réponse immédiate. Donne-lui autre chose : ${a.t.toLowerCase()}, puis file bouger un peu ou respirer une minute dans l'onglet Idées. On passe ce cap ensemble ?`
+    ],3);
+  }
+
+  // 4. Joie / fierté / bonne journée
+  if(/(bien|content|fier|fière|réussi|reussi|calme|super|tiens bon|génial|genial|victoire|mieux|léger|leger)/.test(m)){
+    return pickVariant([
+      `Ça fait plaisir à entendre${nm} ! Garde cette sensation bien au chaud, c'est ça que tu vas chercher quand la journée sera plus lourde.${streakNote} Pense à cocher ta journée dans Suivi et à noter un petit mot dans ta boîte à preuves.`,
+      `Franchement, bravo${nm}. Même les journées où ça a l'air simple, c'est toi qui as tenu la barre. Note ce que tu ressens là dans ta boîte à preuves pour pouvoir le relire un jour où tu douteras.`,
+      `C'est exactement ce genre de moment qui donne de l'élan. Profite de cette tête plus claire${nm}, valide ta journée si ce n'est pas fait, et garde ce cap tranquillement.`
+    ],4);
+  }
+
+  // 5. Fatigue / stress / ennui / solitude / émotions
+  if(/(stress|fatigu|seul|solitude|ennui|ennuie|triste|angoiss|nerveu|énerv|enerv|ras le bol|marre|tête|tete|colère|colere|peur)/.test(m)){
+    return pickVariant([
+      `Quand on est fatigué, stressé ou qu'on s'ennuie, le cerveau cherche le raccourci le plus rapide pour soulager le truc. Pas besoin de tout régler aujourd'hui${nm} : fais deux minutes de respiration ou une petite balade sans chrono. Qu'est-ce qui te ferait du bien là maintenant ?`,
+      `Je te comprends${nm}. Quand la batterie est basse ou que ça bouillonne dedans, on a vite envie de se réfugier dans l'automatisme. Avant de faire quoi que ce soit, bois de l'eau et pose tes épaules. Tu veux plutôt souffler ou te changer les idées ?`,
+      `C'est normal d'avoir des moments où ça pèse lourd${nm}. Ne te demande pas d'être parfait, demande-toi juste quel est le truc le plus sain et le plus simple que tu peux faire dans les dix prochaines minutes.`
+    ],5);
+  }
+
+  // 6. Sommeil / soir / matin
+  if(/(dormir|sommeil|nuit|matin|soir|réveil|reveil|insomnie|couch)/.test(m)){
+    return pickVariant([
+      `Le rythme et le sommeil jouent énormément sur les envies et l'humeur${nm}. Ce soir ou aujourd'hui, essaie de garder un sas calme avant de te poser, sans te mettre la pression. Quel petit rituel calme tu peux faire ?`,
+      `Quand le sommeil est en vrac, tout paraît plus difficile. Offre-toi un moment calme sans écran ni excès juste avant de souffler${nm}. Qu'est-ce que tu vas faire pour préparer la suite de ta journée ou de ta nuit ?`
+    ],6);
+  }
+
+  // 7. Réponse générale intelligente qui rebondit sur le message
+  const shortSnippet=raw.length>48?raw.slice(0,45).trim()+'…':raw;
+  return pickVariant([
+    `J'entends bien ce que tu me dis sur "${shortSnippet}"${nm}. On avance à ton rythme, sans jugement.${streakNote} Pour les quinze prochaines minutes, dis-moi un seul petit geste concret que tu vas faire pour toi : un verre d'eau, prendre l'air, respirer une minute ou aller voir tes idées.`,
+    `Merci de le poser là${nm}, parler à voix haute ou écrire ce qu'on a en tête aide déjà à faire de la place.${proof} Là tout de suite, qu'est-ce que tu choisis de faire pour rester bien dans tes baskets ?`,
+    `On garde le cap tranquillement${nm}. Tu n'as pas besoin d'avoir toutes les réponses d'un coup, juste le prochain petit pas. Dis-moi ce que tu vas faire dans la foulée.`
+  ],7);
+}
+
 /* ---------- Chat ---------- */
 function drawChat(){
   const b=$('msgs');
@@ -528,86 +646,44 @@ function drawChat(){
   b.scrollTop=b.scrollHeight;
 }
 function say(t){S.chat.push({s:'d',t});S.chat=S.chat.slice(-40);save();drawChat();speak(t)}
-function reply(msg){
-  const m=msg.toLowerCase(),a=cur();
-  if(/(suicid|me tuer|en finir|mourir|plus envie de vivre)/.test(m))
-    return `Ce que tu me dis est important, et tu mérites une vraie voix humaine maintenant. Appelle le 3114, gratuit, 24h sur 24. Si tu es en danger immédiat, appelle le 112. Je reste ici avec toi.`;
-  if(/(pote|ami|soirée|propose|bière|apéro|bar|invit|dire non|gens)/.test(m))
-    return `Tu as eu le bon réflexe d'anticiper. Trois pistes : demande un grand verre d'eau pétillante citron pour avoir quelque chose en main. Dis simplement : pas ce soir, je lève le pied. Ou sors prendre l'air deux minutes si la pression monte. Laquelle tu tentes ?`;
-  if(/(craqué|écart|j'ai bu|fumé|honte|nul|raté|faible|m'en veux)/.test(m)){
-    const p=S.proofs[0]?` Souviens-toi de ce que tu avais écrit : ${S.proofs[0].t}.`:'';
-    return `C'est humain, et ça ne gomme rien de ce que tu as construit.${p} Bois un verre d'eau, respire, et demain on repart ensemble.`}
-  if(/(envie|manque|craving|fringale|tiens plus)/.test(m))
-    return `Ok, cinq secondes pour couper le pilote automatique : ${a.t.toLowerCase()}. La vague redescend en quelques minutes. Appuie sur le bouton rouge en haut si tu veux que je te guide, ou ouvre l'onglet Idées pour une vidéo.`;
-  if(/(bien|content|fier|réussi|calme|super|tiens bon|génial)/.test(m))
-    return `Ça fait plaisir à entendre. Valide ta journée dans l'onglet Suivi et garde cette phrase dans ta boîte à preuves pour les jours plus gris.`;
-  if(/(stress|fatigu|seul|ennui|triste|angoiss|nerveu|énerv)/.test(m))
-    return `Quand la fatigue ou le stress monte, le cerveau cherche la sortie la plus rapide. Accorde-toi deux minutes de respiration avant de décider quoi que ce soit. Qu'est-ce qui te ferait du bien là, tout de suite ?`;
-  return `Merci de me le dire franchement. Pour les quinze prochaines minutes, un seul petit geste pour toi : boire de l'eau, sortir prendre l'air ou respirer une minute. Lequel ?`;
-}
 function send(t){
   t=(t||'').trim();if(!t)return;
   S.chat.push({s:'m',t});save();drawChat();$('inp').value='';
-  setTimeout(()=>say(reply(t)),500);
+  setTimeout(()=>say(smartReply(t)),420);
 }
 $('send').onclick=()=>send($('inp').value);
 $('inp').onkeydown=e=>{if(e.key==='Enter')send($('inp').value)};
 document.querySelector('.quick').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)tab(b.dataset.go);else if(b.dataset.m)send(b.dataset.m)};
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let rec=null,listening=false,finalTxt='';
+let rec=null,listening=false;
 $('mic').onclick=()=>{
   if(listening&&rec){try{rec.stop()}catch(e){}return}
   if(window.speechSynthesis)speechSynthesis.cancel();
   if(!SR||!window.isSecureContext){
-    toast(!SR?'Utilise la touche micro de ton clavier pour parler.':'Ouvre le site en https (GitHub Pages) ou utilise le micro de ton clavier.');
+    toast(!SR?'Utilise le micro du clavier pour parler.':'Ouvre en https ou utilise le micro du clavier.');
     $('inp').focus();return;
   }
   finalTxt='';
-  rec=new SR();
-  rec.lang='fr-FR';
-  rec.interimResults=true;
-  rec.continuous=false;
-  rec.maxAlternatives=1;
-
-  rec.onstart=()=>{
-    listening=true;
-    $('mic').classList.add('rec');
-    $('inp').value='';
-    $('inp').placeholder='Je t\'écoute… parle maintenant';
-  };
+  rec=new SR();rec.lang='fr-FR';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+  rec.onstart=()=>{listening=true;$('mic').classList.add('rec');$('inp').value='';$('inp').placeholder='Je t\'écoute…'};
   rec.onresult=e=>{
     let interim='';
     for(let i=e.resultIndex;i<e.results.length;i++){
-      const piece=e.results[i][0].transcript;
-      if(e.results[i].isFinal)finalTxt+=piece+' ';
-      else interim+=piece;
+      const p=e.results[i][0].transcript;
+      if(e.results[i].isFinal)finalTxt+=p+' ';else interim+=p;
     }
     $('inp').value=(finalTxt+interim).trim();
   };
   rec.onerror=e=>{
-    const m={
-      'not-allowed':'Micro bloqué : autorise-le dans le navigateur ou utilise le micro du clavier.',
-      'service-not-allowed':'Active "Dictée" dans les réglages de ton téléphone, ou utilise le micro du clavier.',
-      'no-speech':'Je n\'ai rien entendu, réessaie ou écris directement.',
-      'audio-capture':'Aucun micro détecté sur cet appareil.',
-      'network':'La dictée vocale demande une connexion internet.'
-    };
-    if(e.error!=='aborted')toast(m[e.error]||'Utilise le micro de ton clavier pour dicter.');
+    if(e.error!=='aborted')toast('Micro indisponible ici : utilise le micro du clavier.');
     $('inp').focus();
   };
   rec.onend=()=>{
-    listening=false;
-    $('mic').classList.remove('rec');
-    $('inp').placeholder='Écris à ton double…';
-    const t=$('inp').value.trim();
-    if(t)send(t);
+    listening=false;$('mic').classList.remove('rec');$('inp').placeholder='Écris à ton double…';
+    const t=$('inp').value.trim();if(t)send(t);
   };
-  try{rec.start()}catch(err){
-    listening=false;
-    toast('Micro occupé, réessaie ou utilise le micro du clavier.');
-    $('inp').focus();
-  }
+  try{rec.start()}catch(err){listening=false;toast('Utilise le micro du clavier.');$('inp').focus()}
 };
 
 /* ---------- Suivi ---------- */
@@ -648,7 +724,7 @@ function drawCal(){
 function mark(type){
   S.days[today()]=type;save();drawCal();
   if(type==='win'){const{n}=stats(),ben=getBenefitInfo(n).current[1];say(n>1?`${n} jours de suite. ${ben}`:`Journée validée. ${ben}`)}
-  else{const p=S.proofs[0]?` Rappelle-toi : ${S.proofs[0].t}.`:'';say(`Ce n'est pas grave, ça fait partie du chemin. Rien de ce que tu as réussi n'est effacé.${p} Repose-toi, on repart demain.`)}
+  else{const p=S.proofs[0]?` Rappelle-toi : "${S.proofs[0].t}".`:'';say(`Ce n'est pas grave, ça fait partie du chemin. Rien de ce que tu as réussi n'est effacé.${p} Repose-toi, on repart demain.`)}
   tab('chat');
 }
 $('win').onclick=()=>mark('win');
@@ -711,16 +787,17 @@ $('reset').onclick=()=>{if(confirm('Tout effacer sur cet appareil ?')){localStor
 
 function start(){
   $('onb').classList.add('hidden');$('main').classList.remove('hidden');
-  $('who-txt').textContent=S.name?`${S.name}, parle sans filtre.`:'Parle sans filtre, je t\'écoute.';
+  $('who-title').textContent=S.name?`${S.name}, face à toi-même`:'Toi face à toi';
+  $('who-txt').textContent='Parle sans filtre, on est entre nous.';
   $('add-sel').value=S.add;
-  voiceLabel();renderAv();drawChat();drawCal();drawPlay();loadVoices();
+  voiceLabel();renderPersona();drawChat();drawCal();drawPlay();loadVoices();
   const y=new Date();y.setDate(y.getDate()-1);
   if(S.days[iso(y)]==='slip'&&!S.days[today()]&&!S._seen){
     S._seen=today();save();
     S.chat.push({s:'d',t:'Nouveau jour, nouvelle page. L\'écart d\'hier appartient à hier. On avance tranquillement.'});drawChat();
   }
 }
-drawChips();renderAv();
+drawChips();renderPersona();
 if(S.on)start();else $('onb').classList.remove('hidden');
 </script>
 </body>
